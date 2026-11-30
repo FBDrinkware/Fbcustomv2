@@ -230,8 +230,8 @@ footer h4{font-family:var(--display);font-size:16px;margin:0 0 12px;text-transfo
 .pick button{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:6px;color:var(--ink);transition:border-color .15s, box-shadow .15s}
 .pick button:hover{border-color:#9fb4ee}
 .pick button.on{border-color:var(--orange);box-shadow:0 0 0 3px rgba(30,143,255,.2)}
-.pick .ph{background:var(--stone);border-radius:9px;aspect-ratio:1/1;position:relative}
-.pick .ph img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.pick .ph{background:#fff;border-radius:9px;aspect-ratio:1/1;position:relative;overflow:hidden}
+.pick .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pick b{font-family:var(--display);text-transform:uppercase;font-size:14px;line-height:1.15}
 .pick small{color:var(--muted);font-size:12px}
 .pick-color{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
@@ -553,6 +553,53 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
 .cat.soon .bar svg{opacity:.3}
 .card.soon .soon-wrap{filter:blur(6px);opacity:.7;pointer-events:none;user-select:none;display:flex;flex-direction:column;gap:10px}
 .soon-badge{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:var(--ink);color:var(--lime);font-family:var(--display);font-weight:700;letter-spacing:.16em;font-size:clamp(13px,1.4vw,16px);padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:2}
+
+/* ===== Banners del inicio: imagen completa a todo lo ancho, botones encima ===== */
+.hc-track{align-items:flex-start;overflow-y:hidden;transition:height .35s ease}
+.hc-img,.hc-img[class]{aspect-ratio:auto;display:block;background:#0b0b0d}
+.hc-img img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.hc-cta1{display:flex;gap:12px;flex-wrap:wrap;left:6.6%;bottom:auto;top:73%;box-shadow:none}
+.hc-cta1 .btn{box-shadow:0 10px 24px rgba(0,0,0,.4)}
+@media (max-width:1000px){.hc-cta1{top:auto;bottom:clamp(14px,4vw,40px)}}
+@media (max-width:700px){
+  .hc-cta,.hc-cta1{position:absolute!important;margin:0!important;left:10px!important;top:auto!important;bottom:10px!important}
+  .hc-cta.btn,.hc-cta1 .btn{padding:6px 10px;font-size:12px;border-radius:8px;gap:5px}
+  .hc-cta svg,.hc-cta1 svg{width:13px;height:13px}
+  .hc-cta1{gap:6px}
+}
+/* Puntos del carrusel: arriba de la franja lima, centrados */
+.hero-strip{position:relative}
+.hero-strip .hc-dots{position:absolute;left:50%;right:auto;top:7px;bottom:auto;transform:translateX(-50%);background:none;padding:0;z-index:1}
+.hero-strip .hc-dots button{background:rgba(34,34,35,.28)}
+.hero-strip .hc-dots button.on{background:var(--ink)}
+
+
+.fbd-logo{height:clamp(34px,4vw,48px);width:auto;max-width:100%;display:block}
+.fbd-art img.fbd-prod{max-height:360px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.5))}
+
+/* Filtros: apartado de colores plegable */
+.f-fold summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:4px 4px 4px 0;border-radius:8px;user-select:none}
+.f-fold summary::-webkit-details-marker{display:none}
+.f-fold summary h3{margin:0}
+.f-fold summary:hover h3{color:var(--ink-2)}
+.f-fold .f-chev{transition:transform .2s;color:var(--ink-2);flex:none}
+.f-fold[open] .f-chev{transform:rotate(180deg)}
+.f-fold[open] summary{margin-bottom:8px}
+.f-sel{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:11px;letter-spacing:0;line-height:18px;text-align:center;vertical-align:1px}
+.f-sel:empty{display:none}
+
+/* Fotos de producto: ocupan todo el recuadro, sin marco gris (fotos cuadradas con fondo blanco) */
+.card .media{background:#fff}
+.card .media img{inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.card.soon .media img{object-fit:contain}
+
+/* Vasos: tarjeta de capacidad que despliega sus colores */
+.card.card-open{cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.card.card-open:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(34,34,35,.08)}
+.ver-colores{display:inline-flex;align-items:center;gap:6px;width:max-content;background:none;border:0;padding:2px 0;font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ver-colores:hover{color:var(--blue)}
+.cat .ph.ph-cover{background:#fff;padding:0}
+.cat .ph.ph-cover img{inset:0;width:100%;height:100%;object-fit:contain;filter:none}
 </style>
 </head>
 <body>
@@ -601,36 +648,29 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
 <section class="view on" id="v-inicio">
   <div class="hc" id="hc" aria-roledescription="carrusel" aria-label="Destacados">
    <div class="hc-track" id="hcTrack">
-  <div class="hero banner hc-slide" aria-roledescription="diapositiva" aria-label="1 de 4">
-    <img class="banner-bg" src="img/sitio/imagen-01.webp" alt="Polo, gorra y termo negros listos para personalizar">
-    <div class="wrap banner-in">
-      <h1>Tu marca <em>al frente.</em><span>La nuestra, detrás de cada pieza.</span></h1>
-      <p>Vasos, gorras y polos con tu logo, hechos aquí y todo bajo un mismo techo.</p>
-      <div class="cta">
-        <button class="btn lime" data-go="productos">Ver categorías
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button class="btn ghost light" data-go="disena">Diséñalo</button>
-      </div>
-    </div>
+  <!-- Banners: archivos del sitio en img/sitio/ (para cambiar uno, reemplaza el archivo con el mismo nombre) -->
+  <div class="hc-slide hc-img" aria-roledescription="diapositiva" aria-label="1 de 4">
+    <img src="img/sitio/banner-fbcustom.webp" alt="Tu marca al frente. La nuestra, detrás de cada pieza. Polo, gorra y vaso negros con TU LOGO AQUÍ." width="3200" height="1312">
+    <div class="hc-cta hc-cta1"><button class="btn lime" data-go="productos">Ver categorías <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn ghost light" data-go="disena">Diséñalo</button></div>
   </div>
   <div class="hc-slide hc-img" aria-roledescription="diapositiva" aria-label="2 de 4">
-    <img src="img/sitio/imagen-02.webp" alt="Polo Work Performance: el uniforme ideal para el trabajo diario. Súper resistente, máxima durabilidad y comodidad todo el día." loading="lazy">
-    <button class="btn lime hc-cta" data-only="p1">Ver producto <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  </div>
-  <div class="hc-slide hc-img" aria-roledescription="diapositiva" aria-label="3 de 4">
-    <img src="img/sitio/imagen-03.webp" alt="Polo Golf Premium: el uniforme ideal para ejecutivos, administrativos y el deporte." loading="lazy">
+    <img src="img/sitio/banner-p27-golf.webp" alt="Polo Golf Premium de Pier27: tejido ligero y fresco, fácil de lavar y secado rápido. Recomendada para oficina y uniformes ejecutivos." width="3200" height="1312" loading="lazy">
     <button class="btn lime hc-cta" data-only="p2">Ver producto <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
+  <div class="hc-slide hc-img" aria-roledescription="diapositiva" aria-label="3 de 4">
+    <img src="img/sitio/banner-p27-performance.webp" alt="Polo Work Performance de Pier27: el uniforme ideal para el trabajo diario. Súper resistente, máxima durabilidad y comodidad todo el día." width="3172" height="1344" loading="lazy">
+    <button class="btn lime hc-cta" data-only="p1">Ver producto <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
   <div class="hc-slide hc-img" aria-roledescription="diapositiva" aria-label="4 de 4">
-    <img src="img/sitio/imagen-04.webp" alt="Vasos térmicos personalizados con grabado láser de alta precisión. 12 horas frío, 6 horas calor." loading="lazy">
+    <img src="img/sitio/banner-fbdrinkware.webp" alt="FB Drinkware: vasos térmicos personalizados con grabado láser de alta precisión. 12 horas frío, 6 horas calor." width="3168" height="1344" loading="lazy">
     <button class="btn lime hc-cta" data-ddcat="drinkware">Ver producto <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
    </div>
    <button class="hc-arrow prev" data-hc="-1" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
    <button class="hc-arrow next" data-hc="1" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button>
-   <div class="hc-dots" id="hcDots"><button class="on" aria-label="Ir a la diapositiva 1"></button><button aria-label="Ir a la diapositiva 2"></button><button aria-label="Ir a la diapositiva 3"></button><button aria-label="Ir a la diapositiva 4"></button></div>
   </div>
   <div class="hero-strip">
+   <div class="hc-dots" id="hcDots"><button class="on" aria-label="Ir a la diapositiva 1"></button><button aria-label="Ir a la diapositiva 2"></button><button aria-label="Ir a la diapositiva 3"></button><button aria-label="Ir a la diapositiva 4"></button></div>
     <div class="wrap hero-tags">
       <span><b>Desde 25 piezas</b>grabado y envío gratis (combina colores o modelos)</span>
       <span><b>Entregas</b>Envíos a toda la República</span>
@@ -701,7 +741,7 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
         <div class="fbd-track" id="fbdTrack">
           <article class="fbd-slide fbd-hero" aria-roledescription="diapositiva" aria-label="FB Design">
             <div class="fbd-copy">
-              <div class="fbd-top"><span class="fbd-wm"><b>FB</b>DESIGN</span></div>
+              <div class="fbd-top"><img class="fbd-logo" src="img/sitio/fbdesign-logo.webp" alt="FB Design" width="700" height="169"></div>
               <h2>¿Y si tu pieza todavía no existe?</h2>
               <p>Sin plantillas ni modelos fijos: la forma, el color, la tela y cada detalle salen de tu idea. Lo desarrollamos contigo, del boceto al producto terminado.</p>
               <div class="fbd-ctas">
@@ -709,7 +749,7 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
                 <a class="btn ghost light" href="https://www.instagram.com/fbdesign.customize/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Instagram</a>
               </div>
             </div>
-            <div class="fbd-art"><img src="img/sitio/imagen-05.webp" alt="Termos, gorras, lanyard y accesorios diseñados a la medida por FB Design"></div>
+            <div class="fbd-art"><img class="fbd-prod" src="img/sitio/productos-fbd.webp" alt="Productos diseñados a la medida por FB Design" loading="lazy"></div>
           </article>
         </div>
       </div>
@@ -757,7 +797,14 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
           <input id="smartSearch" type="search" placeholder="Búsqueda inteligente" aria-label="Búsqueda inteligente">
         </div>
         <div class="f-group"><h3>Categorías</h3><ul class="f-list" id="fCats"></ul></div>
-        <div class="f-group"><h3>Colores</h3><ul class="f-list" id="fColors"></ul></div>
+        <details class="f-group f-fold" id="fCapsBox" open hidden>
+          <summary><h3>Capacidad <span class="f-sel" id="fCapsSel"></span></h3><svg class="f-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul class="f-list" id="fCaps"></ul>
+        </details>
+        <details class="f-group f-fold" id="fColorsBox">
+          <summary><h3>Colores <span class="f-sel" id="fColorsSel"></span></h3><svg class="f-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul class="f-list" id="fColors"></ul>
+        </details>
         <button class="clear" id="clearAll">Limpiar filtros</button>
       </div>
     </aside>
@@ -785,9 +832,9 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
       <h1 style="margin:10px 0 16px">Contáctanos</h1>
       <p class="lead">Cuéntanos qué producto, cuántas piezas y para cuándo lo necesitas. Respondemos con una cotización y una muestra digital de tu logo.</p>
       <ul class="cinfo">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Calle 189, Avenida Cancún<br>Cancún, Quintana Roo</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>55 1234 1234</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>contacto@fbcustom.mx</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>998 886 8800</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Av. Luis Donaldo Colosio Sm. 301 Mza. 4 Lt. 5 Bodega 519,<br>Central de Abastos, Cancún, Q. Roo, México</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span><a href="https://fbcustom.mx" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">fbcustom.mx</a></span></li>
       </ul>
     </div>
     <form class="cform" id="cform" novalidate>
@@ -916,7 +963,7 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
       <p style="color:var(--muted);max-width:26em;margin:14px 0 0;font-size:14px">Artículos promocionales personalizados con tu logo.</p>
       <div class="social">
         <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2.2A21 21 0 0 0 14.6 2C12 2 10.5 3.6 10.5 6.3V8H8v3.2h2.5V22H14V11.2h2.6L17 8z"/></svg></a>
-        <a href="https://www.instagram.com/fbdesign.customize/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.instagram.com/fbdrinkware?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram de FB Drinkware"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.7 7.7 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg></a>
       </div>
     </div>
@@ -932,9 +979,9 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
     <div>
       <h4>Contacto</h4>
       <ul class="cinfo" style="margin:0;gap:10px;font-size:14.5px">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>55 1234 1234</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Calle 189, Avenida Cancún, Q. Roo</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contacto@fbcustom.mx</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>998 886 8800</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Luis Donaldo Colosio Sm. 301 Mza. 4 Lt. 5 Bodega 519, Central de Abastos, Cancún, Q. Roo, México</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><a href="https://fbcustom.mx" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">fbcustom.mx</a></li>
       </ul>
     </div>
   </div>
@@ -966,6 +1013,7 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
    sin diseñar, registra el pedido en el panel y abre WhatsApp.
    ================================================================ */
 const FBX = {
+  fotoAnterior: {},   // SKU → foto anterior del sitio (último respaldo si la foto real no existe)
   SHEET_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTCuUsbKuOYH_2NKSFUE3F83riH5dQYYhb71wuGHy-FvIE583Mu6-ERJHOTnpP-7pQ-fJpk1cMjvpGM/pub?output=csv',
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzCugCj5h8W5Gfh7nlmvwXGzeenFdoqxyzbgZCOubGSFO9rHxEHkvggoJw36EF9Wa3M/exec',
   WA_DEFAULT: '5219981951897',
@@ -1110,6 +1158,24 @@ function fbxActualizarResumen() {
 /* ---------- memoria local: la última copia de los datos se muestra al instante y luego se actualiza ---------- */
 const fbxLeer = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
 const fbxGuardar = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+/* Cada cuánto se vuelve a pedir el catálogo al Sheet / Apps Script.
+   Mientras la copia guardada tenga menos de este tiempo, la página NO vuelve a consultar: abre al instante.
+   Para forzar una actualización inmediata: abrir la página con ?refrescar=1 al final de la dirección. */
+const FBX_CACHE_MINUTOS = 60;
+const FBX_REFRESCAR = fbxParam('refrescar') != null;
+if (FBX_REFRESCAR) {
+  ['fbx_csv', 'fbx_cfg', 'fbx_menu', 'fbx_ts'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+  try { Object.keys(localStorage).filter(k => k.startsWith('fbx_as_')).forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  try { if (window.caches) caches.keys().then(ks => ks.filter(k => k.startsWith('fb-img')).forEach(k => caches.delete(k))); } catch (_) {}
+}
+const fbxCopiaVigente = () => {
+  const ts = Number(fbxLeer('fbx_ts') || 0);
+  return !FBX_REFRESCAR && ts > 0 && (Date.now() - ts) < FBX_CACHE_MINUTOS * 60000;
+};
+/* Fotos: se guardan en el navegador con sw.js (va junto al index.html en el hosting). Solo funciona con la página publicada (https). */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('sw.js no disponible', e)));
+}
 const fbxCodAsesor = () => (fbxParam('asesor') || 'FBDE-0').trim();
 
 function fbxAplicarAsesor(a) {
@@ -1175,8 +1241,25 @@ function fbxAplicarCategorias() {
   Object.keys(viejo).forEach(k => { if (!CATS[k] && !lista.some(c => c.clave === k)) CATS[k] = viejo[k]; });
   // Productos de categorías ocultas fuera
   for (let i = PRODUCTS.length - 1; i >= 0; i--) if (!CATS[PRODUCTS[i].cat]) PRODUCTS.splice(i, 1);
-  for (let i = DESIGN_PRODUCTS.length - 1; i >= 0; i--) if (!CATS[DESIGN_PRODUCTS[i].cat] || SOON.has(DESIGN_PRODUCTS[i].cat)) DESIGN_PRODUCTS.splice(i, 1);
+  for (let i = DESIGN_PRODUCTS.length - 1; i >= 0; i--) if (!CATS[DESIGN_PRODUCTS[i].cat] || esSoon(DESIGN_PRODUCTS[i])) DESIGN_PRODUCTS.splice(i, 1);
 }
+
+/* ---------- Fotos de vasos en Google Drive ----------
+   Carpeta: https://drive.google.com/drive/folders/1wraL9kwoJ1CJZXEjEW9BVYgSechKKoKm (subcarpetas por capacidad).
+   Cada imagen se llama igual que el SKU (columna A del Sheet), p. ej. 112-01.jpg.
+   Aquí va SKU → ID del archivo en Drive. Para agregar una foto nueva: súbela con el nombre del SKU y añade su ID aquí. */
+/* Fotos reales de vasos: img/vasos-reales/<capacidad>-oz/<SKU>.webp  (p. ej. img/vasos-reales/20-oz/112-01.webp)
+   La subcarpeta sale de la columna Capacidad del Sheet ("20 Oz / ~ 592 ml" → 20-oz).
+   Para agregar una foto: guárdala con el SKU como nombre en la carpeta de su capacidad. Si no existe, se usa la de la columna D. */
+const fbxOzDir = cap => { const m = String(cap || '').match(/\d+(?:\.\d+)?/); return m ? `${parseFloat(m[0])}-oz` : ''; };
+const fbxFotoSitio = (sku, cap) => { const d = fbxOzDir(cap); return d && sku ? `img/vasos-reales/${d}/${String(sku).trim().toUpperCase()}.webp` : ''; };
+/* Fotos reales de playeras: img/playeras/<descripción sin talla>.webp  ("P27 MAN POLO GOLF PREMIUM S PLATA" → p27-man-polo-golf-premium-plata.webp).
+   Todas las tallas del mismo modelo y color usan la misma foto; al carrito se manda el SKU de la talla elegida. */
+const fbxFotoPlayera = x => {
+  const t = String(x.nombre || '').trim().split(/\s+/).filter(w => !FBX_TALLAS.includes(w.toUpperCase()));
+  return t.length ? `img/playeras/${fbxSlug(t.join(' '))}.webp` : '';
+};
+const fbxCadena = lista => { const c = [...new Set(lista.filter(Boolean))]; for (let n = 0; n < c.length - 1; n++) FBX.respaldo[c[n]] = c[n + 1]; return c[0] || ''; };
 
 /* ---------- carga: Sheet de productos ---------- */
 async function fbxCargarProductos() {
@@ -1218,6 +1301,7 @@ function fbxProcesarCSV(txt) {
         limpia: iLimpia >= 0 ? c[iLimpia] : '',
         modelo: iModelo >= 0 ? c[iModelo] : '', talla: iTalla >= 0 ? c[iTalla] : '',
         comp: iComp !== undefined ? c[iComp] : '',
+        colorJ: (c[9] || '').trim(),   // columna J del Sheet: color que se muestra en la descripción de vasos
       });
     });
     FBX.hojaCargada = true;
@@ -1265,13 +1349,14 @@ function fbxConstruirDesdeHoja(rows) {
       };
       if (!COLORS[COLORS[code].fam]) COLORS[COLORS[code].fam] = { n: titleCase(COLORS[code].fam), h: hx[0] || '#BFC3C9' };
       // Tarjeta: la foto de la columna D del Sheet manda; si está vacía, la del sitio (img/vasos/<SKU>.webp)
-      const local = IMGS[key][code] || `img/vasos/${code}.webp`;
-      if (x.img) FBX.respaldo[x.img] = local;
-      IMGS[key][code] = x.img || local;
+      const local = FBX.fotoAnterior[code] || (/^img\/vasos-reales\//.test(IMGS[key][code] || '') ? '' : IMGS[key][code]) || `img/vasos/${code}.webp`;
+      // Foto de la tarjeta: 1) foto real del sitio por SKU, 2) columna D del Sheet, 3) la foto anterior del sitio.
+      // Si una no carga, pasa sola a la siguiente.
+      IMGS[key][code] = fbxCadena([fbxFotoSitio(code, x.cap), x.img, local]);
       // Diseñador: foto limpia calibrada del sitio; IMAGEN_LIMPIA solo para SKUs que no la tienen
       CLEAN[key][code] = CLEAN[key][code] || x.limpia || `img/vasos-limpias/${code}.webp`;
       const cap = x.cap ? x.cap.replace(/Oz/g, 'oz') : (g.oz ? `${g.oz} oz` : '');
-      v[code] = { name: titleCase(x.nombre), cap };
+      v[code] = { name: titleCase(x.nombre), cap, color: x.colorJ || '' };
       const t = STATUS_N(x.estatus); if (t) tag[code] = t;
       colors.push(code);
     });
@@ -1289,7 +1374,7 @@ function fbxConstruirDesdeHoja(rows) {
     p.sku = colors[0].split('-')[0] + '-xx';
     // Sin zona de logo calibrada (forma nueva) → sin diseñador, solo "Añadir"
     p.noDesign = !(DZONES[key] || ZONES[key]);
-    if (!p.noDesign && !DESIGN_PRODUCTS.includes(p) && !SOON.has(p.cat)) DESIGN_PRODUCTS.push(p);
+    if (!p.noDesign && !DESIGN_PRODUCTS.includes(p) && !esSoon(p)) DESIGN_PRODUCTS.push(p);
     if (!colors.includes(state.sel[key])) state.sel[key] = colors.find(c => tag[c] !== '¡AGOTADO!') || colors[0];
     if (!catCover[p.cat]) catCover[p.cat] = [key, state.sel[key]];
   });
@@ -1303,6 +1388,9 @@ const FBX_FAM_GUESS = { negro: 'negro', blanco: 'blanco', marino: 'marino', navy
   rojo: 'rojo', gris: 'gris', plata: 'gris', grafito: 'gris', beige: 'beige', verde: 'verde', militar: 'verde',
   amarillo: 'amarillo', naranja: 'naranja', rosa: 'rosa', morado: 'morado', cafe: 'cafe' };
 const fbxSlug = s => fbxNorm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* Playeras de Dama: solo estos colores (familias; navy cuenta como marino) */
+const FBX_COLORES_DAMA = ['negro', 'blanco', 'marino'];
+const fbxFamColor = x => { const cs = fbxSlug(x.color); return fbxNorm(x.fam || '') || FBX_FAM_GUESS[cs.split('-')[0]] || cs; };
 
 /* "P27 MAN POLO GOLF PREMIUM S NEGRO" → modelo, talla, color (si no hay columnas MODELO / TALLA / COLOR) */
 function fbxPartesAparel(x) {
@@ -1318,7 +1406,7 @@ function fbxPartesAparel(x) {
     let genero = '';
     const g = w.findIndex(s => /^(MAN|MEN|HOMBRE|CABALLERO)$/i.test(s));
     const m = w.findIndex(s => /^(WOM|WOMAN|WOMEN|MUJER|DAMA)$/i.test(s));
-    if (g >= 0) { genero = 'Hombre'; w.splice(g, 1); } else if (m >= 0) { genero = 'Mujer'; w.splice(m, 1); }
+    if (g >= 0) { genero = 'Caballero'; w.splice(g, 1); } else if (m >= 0) { genero = 'Dama'; w.splice(m, 1); }
     modelo = titleCase(w.join(' ')) + (genero ? ' ' + genero : '');
   }
   return { modelo, talla: talla || 'UNITALLA', color: color || 'Único' };
@@ -1341,6 +1429,10 @@ function fbxConstruirAparel(rows) {
       (grupos[key] = grupos[key] || { key, modelo: pt.modelo, filas: [] }).filas.push(Object.assign({}, x, pt));
     });
     Object.values(grupos).forEach(g => {
+      if (cat === 'playeras' && /\bDama$/i.test(g.modelo.replace(/\s+(Mujer(es)?|Damas?)$/i, ' Dama'))) {
+        const solo = g.filas.filter(x => FBX_COLORES_DAMA.includes(fbxFamColor(x)));
+        if (solo.length) g.filas = solo;
+      }
       const key = g.key, vars = {}, colors = [], agotado = {};
       PHOTO[key] = key; TNAME[key] = TNAME[base];
       IMGS[key] = {}; CLEAN[key] = {};
@@ -1357,8 +1449,8 @@ function fbxConstruirAparel(rows) {
           if (!COLORS[fam]) COLORS[fam] = { n: titleCase(fam), h: COLORS[ck].h };
           const bi = IMGS[base] || {}, bc = CLEAN[base] || {};
           const local = bi[cs] || bi[fam] || Object.values(bi)[0] || '';
-          if (x.img && local) FBX.respaldo[x.img] = local;
-          IMGS[key][ck] = x.img || local;
+          // 1) foto real del sitio (por descripción sin talla), 2) columna D del Sheet, 3) la foto anterior del sitio
+          IMGS[key][ck] = fbxCadena([fbxFotoPlayera(x), x.img, local]);
           CLEAN[key][ck] = bc[cs] || bc[fam] || Object.values(bc)[0] || x.img || '';
         }
         vars[ck][x.talla] = x.sku;
@@ -1368,13 +1460,13 @@ function fbxConstruirAparel(rows) {
       let p = PRODUCTS.find(q => q.id === key);
       if (!p) { p = { id: key, cat, type: key, apparel: true, date: 50 }; PRODUCTS.push(p); }
       Object.assign(p, {
-        name: g.modelo, linea: g.modelo.replace(/\s+(Hombres?|Mujer(es)?|Caballeros?|Damas?|Unisex)$/i, ''), colors, vars, agotado,
+        name: (cat === 'playeras' && !/^playeras?\b/i.test(g.modelo) ? 'Playeras ' : '') + g.modelo.replace(/\s+(Hombres?|Caballeros?)$/i, ' Caballero').replace(/\s+(Mujer(es)?|Damas?)$/i, ' Dama'), linea: g.modelo.replace(/\s+(Hombres?|Mujer(es)?|Caballeros?|Damas?|Unisex)$/i, ''), colors, vars, agotado,
         tallas: [...new Set(g.filas.map(x => x.talla))].sort((a, b) => orden(a) - orden(b)),
         comp: g.filas.find(x => x.comp)?.comp || '',
         sku: g.filas[0].sku,
       });
       p.noDesign = !ZONES[key];
-      if (!p.noDesign && !DESIGN_PRODUCTS.includes(p) && !SOON.has(cat)) DESIGN_PRODUCTS.push(p);
+      if (!p.noDesign && !DESIGN_PRODUCTS.includes(p) && !esSoon(p)) DESIGN_PRODUCTS.push(p);
       if (!colors.includes(state.sel[key])) state.sel[key] = colors[0];
       if (!catCover[cat]) catCover[cat] = [key, colors[0]];
     });
@@ -1673,9 +1765,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   } catch (e) { console.warn('Copia local inválida', e); }
   fbxRefrescarVista();
-  // 2) Datos frescos del Sheet
+  // 2) Datos frescos del Sheet, solo si la copia guardada ya caducó (FBX_CACHE_MINUTOS)
+  const codAs = fbxCodAsesor().toUpperCase();
+  const asesorGuardado = codAs === 'FBDE-0' || !!fbxLeer('fbx_as_' + codAs);
+  if (fbxCopiaVigente() && !FBX.cargando && asesorGuardado) return;
   await fbxCargarAsesor();
   const [okCfg, okCsv] = await Promise.all([fbxCargarConfig(), fbxCargarProductos()]);
+  if (okCfg && okCsv) fbxGuardar('fbx_ts', String(Date.now()));
   if (okCfg) fbxAplicarCategorias();
   if (okCfg && okCsv) fbxProcesarCSV(fbxLeer('fbx_csv') || '');   // reconstruye con las categorías ya aplicadas
   FBX.cargando = false;   // si el Sheet no respondió y no hay copia, se muestran los productos del código
@@ -1693,7 +1789,7 @@ function fbxRefrescarVista() {
     dd.innerHTML = Object.entries(CATS).filter(([k]) => !SOON.has(k) && PRODUCTS.some(p => p.cat === k))
       .map(([k, c]) => {
         if (modoMenu[k] !== 'modelos') return `<button role="menuitem" data-ddcat="${k}"><b>${c.n}</b></button>`;
-        const lineas = [...new Set(PRODUCTS.filter(p => p.cat === k).map(p => p.linea || p.name))];
+        const lineas = [...new Set(PRODUCTS.filter(p => p.cat === k && !esSoon(p)).map(p => p.linea || p.name))];
         return lineas.map(l => `<button role="menuitem" data-fbxline="${k}|${l}"><b>${l}</b></button>`).join('');
       }).join('');
     if (dd.innerHTML.trim()) fbxGuardar('fbx_menu', dd.innerHTML);
@@ -1726,8 +1822,10 @@ const PRODUCTS = [
   {id:"g5",cat:"gorras",type:"flat",sku:"FBG-105",name:"Gorra Snapback visera plana",comp:"85% acrílico · 15% lana",colors:["negro","marino","gris","rojo","verde","blanco"],date:7},
   {id:"g6",cat:"gorras",type:"cap",sku:"FBG-106",name:"Gorra Ligera Nylon",comp:"100% nylon",colors:["negro","marino","gris","militar","azul"],date:5},
   {id:"g7",cat:"gorras",type:"perf",sku:"FBG-107",name:"Gorra Sport Perforada",comp:"100% nylon",views:["frente","costado","reverso"],tag:"Nuevo",colors:["negro","navy"],hex:{negro:"#3B3B3C"},date:13},
-  {id:"p1",cat:"playeras",type:"polo",sku:"FBP-201",name:"Polo Work Performance",comp:"100% poliéster",tag:"Nuevo",colors:["marino","negro","blanco"],date:10},
-  {id:"p2",cat:"playeras",type:"polo",sku:"FBP-202",name:"Polo Golf Premium",comp:"87% nylon · 13% elastano",tag:"Premium",colors:["marino","negro","blanco","gris","grafito","beige"],date:9}
+  {id:"p2",cat:"playeras",type:"polo",sku:"FBP-202",name:"Playeras Polo Golf Premium Caballero",linea:"Polo Golf Premium",comp:"87% nylon · 13% elastano",tag:"Premium",colors:["marino","negro","blanco","gris","grafito","beige"],date:10},
+  {id:"p2d",cat:"playeras",type:"polo",sku:"FBP-202D",name:"Playeras Polo Golf Premium Dama",linea:"Polo Golf Premium",comp:"87% nylon · 13% elastano",tag:"Premium",colors:["negro","blanco","marino"],date:9.9},
+  {id:"p1",cat:"playeras",type:"polo",sku:"FBP-201",name:"Playeras Polo Work Performance Caballero",linea:"Polo Work Performance",comp:"100% poliéster",tag:"Nuevo",colors:["marino","negro","blanco"],date:9.8},
+  {id:"p1d",cat:"playeras",type:"polo",sku:"FBP-201D",name:"Playeras Polo Work Performance Dama",linea:"Polo Work Performance",comp:"100% poliéster",tag:"Nuevo",colors:["negro","blanco","marino"],date:9.7}
 ];
 
 /* ===== Fotos de producto (fondo transparente, con "TU LOGO AQUÍ") ===== */
@@ -1754,23 +1852,37 @@ Object.keys(SHEET.segs).map(Number).sort((a,b)=>a-b).forEach(oz=>{
   PRODUCTS.push({id:key,cat:"drinkware",type:key,sku:vs.map(x=>x.code)[0].split("-")[0]+"-xx",name:`${kind} ${oz} oz`,comp:"Acero inoxidable",
     sheet:v,vtag:tag,colors:vs.map(x=>x.code),date:100-oz});
 });
+/* Catálogo de respaldo (si el Sheet todavía no carga): también usa las fotos reales del sitio por SKU */
+PRODUCTS.filter(p=>p.sheet).forEach(p=>{const set=IMGS[p.type]=IMGS[p.type]||{};p.colors.forEach(code=>{
+  const real=fbxFotoSitio(code,(p.sheet[code]||{}).cap);if(!real)return;if(set[code])FBX.fotoAnterior[code]=set[code];set[code]=fbxCadena([real,set[code]]);});});
 const VIEW_N={frente:"Frente",costado:"Costado",reverso:"Reverso"};
 function svgFor(type,key,view){const set=IMGS[type==="perf"?"perf_"+(view||"frente"):PHOTO[type]];const k=set[key]?key:Object.keys(set)[0];
-  return `<img src="${set[k]}" alt="${TNAME[type]} color ${COLORS[k].n} con TU LOGO AQUÍ" loading="lazy" decoding="async">`;}
+  return `<img src="${set[k]}" referrerpolicy="no-referrer" alt="${TNAME[type]} color ${COLORS[k].n} con TU LOGO AQUÍ" loading="lazy" decoding="async">`;}
 
 /* ===== Estado ===== */
-const state={view:{},only:null,cats:new Set(),colors:new Set(),q:"",sort:"new",sel:{},fav:new Set()};
-const DEF={g1:"marino",g2:"rojo",g3:"blanco",g4:"beige",g5:"negro",g6:"militar",g7:"navy",p1:"marino",p2:"gris",t1:"blanco",t2:"marino",t3:"negromate",t4:"oxford"};
+const state={view:{},only:null,cats:new Set(),caps:new Set(),colors:new Set(),q:"",sort:"new",sel:{},fav:new Set()};
+const DEF={g1:"marino",g2:"rojo",g3:"blanco",g4:"beige",g5:"negro",g6:"militar",g7:"navy",p1:"marino",p1d:"negro",p2:"gris",p2d:"negro",t1:"blanco",t2:"marino",t3:"negromate",t4:"oxford"};
 PRODUCTS.forEach(p=>state.sel[p.id]=DEF[p.id]||(p.vtag?p.colors.find(c=>p.vtag[c]!=="¡AGOTADO!"):null)||p.colors[0]);
 
 /* ===== Tarjetas de categorías ===== */
 /* Categorías aún no disponibles: se muestran con desenfoque y la leyenda PRÓXIMAMENTE */
 const SOON=new Set(["gorras"]);
+/* Modelos aún no disponibles (aunque su categoría sí lo esté): misma tarjeta con desenfoque y PRÓXIMAMENTE, sin abrir nada.
+   Para activarlos, quitarlos de esta lista. */
+const SOON_LINEAS=["Work Performance"];
+const esSoon=p=>!!p&&(SOON.has(p.cat)||SOON_LINEAS.some(l=>fbxNorm((p.linea||"")+" "+(p.name||"")).includes(fbxNorm(l))));
+/* Portadas de categoría: archivos del sitio en img/sitio/. Si no carga, se usa la foto de un producto. */
+const CAT_PORTADAS={drinkware:"img/sitio/portada-drinkware.webp", playeras:"img/sitio/portada-playeras.webp"};
+/* Encuadre de cada portada en la tarjeta (la foto de Drinkware trae espacio blanco arriba: se recorta desde abajo) */
+const CAT_PORTADA_ESTILO={drinkware:"object-fit:cover;object-position:center 100%"};
+function portadaHTML(k,t,col){const id=CAT_PORTADAS[k];if(!id)return `<div class="ph">${svgFor(t,col)}</div>`;
+  const m=svgFor(t,col).match(/src="([^"]*)"/),resp=m?m[1]:"";
+  return `<div class="ph ph-cover"><img src="${id}" data-local="${resp}" alt="" loading="lazy" decoding="async" style="${CAT_PORTADA_ESTILO[k]||""}" onerror="var a=this.dataset;if(a.alt){this.src=a.alt;a.alt=''}else if(a.local){this.src=a.local;a.local='';this.removeAttribute('style');this.parentNode.classList.remove('ph-cover')}"></div>`;}
 const catCover={gorras:["trucker","marino"],drinkware:["s20","112-01"],playeras:["polo","azul"]};
 function renderCatCards(){document.querySelectorAll("[data-cats]").forEach(box=>{
   box.innerHTML=Object.entries(CATS).map(([k,c])=>{
     if(!catCover[k])return "";const [t,col]=catCover[k];
-    const inner=`<div class="ph">${svgFor(t,col)}</div><div class="bar"><span>${c.n}</span>${c.url?'<small>Sitio externo</small>':''}
+    const inner=`${portadaHTML(k,t,col)}<div class="bar"><span>${c.n}</span>${c.url?'<small>Sitio externo</small>':''}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${c.url?'<path d="M7 17 17 7M8 7h9v9"/>':'<path d="M5 12h14M13 6l6 6-6 6"/>'}</svg></div>`;
     return c.url?`<a class="cat" href="${c.url}" target="_blank" rel="noopener">${inner}</a>`
                 :SOON.has(k)?`<div class="cat soon" aria-label="${c.n}: próximamente">${inner}<span class="soon-badge">PRÓXIMAMENTE</span></div>`:`<button class="cat" data-cat="${k}">${inner}</button>`;
@@ -1782,7 +1894,22 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(
 
 /* ===== Filtros ===== */
 const fCats=document.getElementById("fCats"),fColors=document.getElementById("fColors"),smart=document.getElementById("smartSearch");
-function renderFilters(){
+function fColorsCount(){const bx=document.getElementById("fColorsBox");if(bx&&state.colors.size)bx.open=true;const e=document.getElementById("fColorsSel");if(e)e.textContent=state.colors.size?String(state.colors.size):"";}
+/* Capacidad de un vaso: se toma del dato "Capacidad" (p. ej. "20 oz / ~ 592 ml" → "20 oz") */
+function capOf(p){if(!p.sheet)return "";const c=Object.values(p.sheet)[0]||{};const t=(c.cap||"").split("/")[0].trim().replace(/oz/i,"oz");
+  if(t)return t;const m=String(p.id).match(/^s(\d+(?:\.\d+)?)$/);return m?m[1]+" oz":"";}
+function renderCaps(){const box=document.getElementById("fCapsBox"),ul=document.getElementById("fCaps");if(!box||!ul)return;
+  const vasos=PRODUCTS.filter(p=>p.cat==="drinkware"&&p.sheet);
+  // Se muestra con la categoría de vasos marcada, sin categorías marcadas (catálogo completo) o si ya hay una capacidad elegida
+  const ver=vasos.length>0&&(state.cats.has("drinkware")||state.cats.size===0||state.caps.size>0);box.hidden=!ver;
+  const cs=document.getElementById("fCapsSel");
+  if(!ver){if(state.caps.size){state.caps.clear();}ul.innerHTML="";if(cs)cs.textContent="";return;}
+  if(cs)cs.textContent=state.caps.size?String(state.caps.size):"";if(state.caps.size)box.open=true;
+  const caps=[...new Set(vasos.map(capOf).filter(Boolean))].sort((a,b)=>parseFloat(a)-parseFloat(b));
+  ul.innerHTML=caps.map(c=>{const n=vasos.filter(p=>capOf(p)===c).reduce((a,p)=>a+p.colors.length,0);
+    return `<li><label><span class="txt">${c}</span><span class="cnt">${n}</span><input type="checkbox" data-fcap="${c}" ${state.caps.has(c)?"checked":""}></label></li>`;}).join("");}
+document.getElementById("fCaps").addEventListener("change",e=>{const k=e.target.dataset.fcap;if(!k)return;e.target.checked?state.caps.add(k):state.caps.delete(k);const cs=document.getElementById("fCapsSel");if(cs)cs.textContent=state.caps.size?String(state.caps.size):"";renderGrid();});
+function renderFilters(){renderCaps();fColorsCount();
   fCats.innerHTML=Object.entries(CATS).map(([k,c])=>{const n=PRODUCTS.filter(p=>p.cat===k).length;
     return `<li><label><span class="txt">${c.n==="Playeras Polo"?"Playeras":c.n}</span><span class="cnt">${n}</span><input type="checkbox" data-fc="${k}" ${state.cats.has(k)?"checked":""}></label></li>`}).join("");
   const famOf=c=>(COLORS[c]&&COLORS[c].fam)||c;
@@ -1792,11 +1919,11 @@ function renderFilters(){
     return `<li><label><span class="dot" style="background:${COLORS[k].h}"></span><span class="txt">${COLORS[k].n}</span><span class="cnt">${n}</span><input type="checkbox" data-fcol="${k}" ${state.colors.has(k)?"checked":""}></label></li>`}).join("");
 }
 fCats.addEventListener("change",e=>{const k=e.target.dataset.fc;e.target.checked?state.cats.add(k):state.cats.delete(k);renderFilters();renderGrid();});
-fColors.addEventListener("change",e=>{const k=e.target.dataset.fcol;e.target.checked?state.colors.add(k):state.colors.delete(k);
+fColors.addEventListener("change",e=>{const k=e.target.dataset.fcol;e.target.checked?state.colors.add(k):state.colors.delete(k);fColorsCount();
   PRODUCTS.forEach(p=>{if(e.target.checked){const c=p.colors.find(c=>((COLORS[c]&&COLORS[c].fam)||c)===k);if(c)state.sel[p.id]=c;}});renderGrid();});
 smart.addEventListener("input",()=>{state.q=smart.value;renderGrid();});
 document.getElementById("sortSel").addEventListener("change",e=>{state.sort=e.target.value;renderGrid();});
-document.getElementById("clearAll").addEventListener("click",()=>{state.only=null;state.cats.clear();state.colors.clear();state.q="";smart.value="";renderFilters();renderGrid();});
+document.getElementById("clearAll").addEventListener("click",()=>{state.only=null;state.caps.clear();state.cats.clear();state.colors.clear();state.q="";smart.value="";renderFilters();renderGrid();});
 const fToggle=document.getElementById("fToggle"),fBody=document.getElementById("fBody");
 fToggle.addEventListener("click",()=>{fBody.hidden=!fBody.hidden;fToggle.textContent=fBody.hidden?"Mostrar filtros":"Ocultar filtros";fToggle.setAttribute("aria-expanded",!fBody.hidden);});
 
@@ -1805,6 +1932,7 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 function matches(p){
   if(state.only&&p.id!==state.only)return false;
   if(state.cats.size&&!state.cats.has(p.cat))return false;
+  if(state.caps.size&&(p.cat!=="drinkware"||!state.caps.has(capOf(p))))return false;
   if(state.colors.size&&!p.colors.some(c=>state.colors.has((COLORS[c]&&COLORS[c].fam)||c)))return false;
   if(state.q){const hay=norm([p.name,p.comp,p.sku,CATS[p.cat].n,p.colors.map(c=>COLORS[c].n).join(" ")].join(" "));
     if(!norm(state.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false;}
@@ -1821,14 +1949,25 @@ function renderGrid(){
   document.getElementById("catTitle").textContent=ttl;
   document.getElementById("crumbCat").textContent=ttl;
   document.getElementById("count").textContent=`${list.length} producto${list.length===1?"":"s"}`;
-  const chips=[...(state.only?[{k:state.only,t:"p",n:PRODUCTS.find(x=>x.id===state.only).name}]:[]),...(state.only?[]:[...state.cats].map(k=>({k,t:"c",n:CATS[k].n}))),...[...state.colors].map(k=>({k,t:"col",n:COLORS[k].n}))];
+  const chips=[...(state.only?[{k:state.only,t:"p",n:PRODUCTS.find(x=>x.id===state.only).name}]:[]),...(state.only?[]:[...state.cats].map(k=>({k,t:"c",n:CATS[k].n}))),...[...state.caps].map(k=>({k,t:"cap",n:k})),...[...state.colors].map(k=>({k,t:"col",n:COLORS[k].n}))];
   document.getElementById("chips").innerHTML=chips.map(c=>`<button class="chip" data-chip="${c.t}:${c.k}" aria-label="Quitar filtro ${c.n}">${c.n} ✕</button>`).join("");
   const g=document.getElementById("grid");
   if(!list.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1">No hay productos con esos filtros. Prueba quitando un color o una categoría.</div>`;return;}
   const variantMode=!!(onlyP&&onlyP.cat==="playeras");
   g.classList.toggle("variants",variantMode);
-  const items=variantMode?onlyP.colors.map(c=>({p:onlyP,key:`${onlyP.id}@${c}`,def:c})):list.map(p=>({p,key:p.id}));
+  let items=variantMode?onlyP.colors.map(c=>({p:onlyP,key:`${onlyP.id}@${c}`,def:c})):list.map(p=>({p,key:p.id}));
   if(variantMode)document.getElementById("count").textContent=`${onlyP.colors.length} colores`;
+  /* Con una capacidad elegida: una tarjeta por cada modelo y color de esa capacidad (respeta el filtro de colores) */
+  if(!variantMode&&state.caps.size){
+    const famC=c=>(COLORS[c]&&COLORS[c].fam)||c;
+    items=[];list.forEach(p=>{
+      if(p.cat==="drinkware"&&p.sheet&&state.caps.has(capOf(p))){
+        const cs=state.colors.size?p.colors.filter(c=>state.colors.has(famC(c))):p.colors;
+        cs.forEach(c=>items.push({p,key:`${p.id}@${c}`,def:c}));
+      } else items.push({p,key:p.id});
+    });
+    document.getElementById("count").textContent=`${items.length} ${items.length===1?"opción":"opciones"}`;
+  }
   g.innerHTML=items.map(({p,key,def})=>{
     if(def&&!state.sel[key])state.sel[key]=def;
     const sel=state.sel[key];
@@ -1837,27 +1976,42 @@ function renderGrid(){
       <div class="sku">${p.sku}</div><h3>${p.name}</h3>
       <div class="comp"><b>Detalles</b><span>${p.comp}</span></div>
       <a class="btn add" href="${p.ext}" target="_blank" rel="noopener">Ir a FB Drinkware ↗</a></article>`;
-    if(SOON.has(p.cat))return `<article class="card soon" aria-label="${p.name}: próximamente"><div class="soon-wrap" aria-hidden="true"><div class="media">${svgFor(p.type,sel,state.view[p.id])}</div><div class="sku">SKU: ${p.sku}</div><h3>${p.name}</h3><div class="cname">${p.colors.length} colores</div></div><span class="soon-badge">PRÓXIMAMENTE</span></article>`;
-    return `<article class="card">
+    if(esSoon(p))return `<article class="card soon" aria-label="${p.name}: próximamente"><div class="soon-wrap" aria-hidden="true"><div class="media">${svgFor(p.type,sel,state.view[p.id])}</div><div class="sku">SKU: ${p.sku}</div><h3>${p.name}</h3><div class="cname">${p.colors.length} colores</div></div><span class="soon-badge">PRÓXIMAMENTE</span></article>`;
+    const abrir=p.cat==="drinkware"&&p.sheet&&key===p.id&&p.colors.length>1;
+    const abrirM=p.cat==="playeras"&&!variantMode&&key===p.id&&p.colors.length>1;
+    return `<article class="card${abrir||abrirM?" card-open":""}"${abrir?` data-opencap="${p.id}" title="Ver todos los colores de ${capOf(p)}"`:abrirM?` data-openmodel="${p.id}" title="Ver todos los colores de ${p.name}"`:""}>
       <div class="media zoomable">${svgFor(p.type,sel,state.view[p.id])}${p.views?`<div class="views" role="group" aria-label="Vistas">${p.views.map(v=>`<button type="button" class="${(state.view[p.id]||"frente")===v?"on":""}" data-view="${p.id}:${v}" aria-pressed="${(state.view[p.id]||"frente")===v}">${VIEW_N[v]}</button>`).join("")}</div>`:""}${(()=>{const t=p.vtag?p.vtag[sel]:p.tag;return t?`<span class="tag${t==="¡AGOTADO!"?" out":""}">${t}</span>`:""})()}
         <button class="fav" style="opacity:1" data-qadd="${key}" aria-label="Añadir al carrito" title="Añadir al carrito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg></button></div>
       <div class="sku">SKU: ${fbxSku(p,sel,key)}</div><h3>${p.name}</h3>
-      ${p.sheet?`<div class="comp"><b>Descripción</b><span>Nombre del vaso: ${p.sheet[sel].name}</span><span>Capacidad: ${p.sheet[sel].cap}</span><span>Acero inoxidable</span></div>
+      ${p.sheet?`<div class="comp"><b>Descripción</b><span>Color: ${p.sheet[sel].color||COLORS[sel].n}</span><span>Capacidad: ${p.sheet[sel].cap}</span><span>Acero inoxidable</span></div>
       <div class="swatches" role="group" aria-label="Colores disponibles">${p.colors.map(c=>`<button class="sw ${c===sel?"on":""}" style="background:${hexOf(p,c)}" data-sw="${key}:${c}" title="${COLORS[c].n}" aria-label="${COLORS[c].n}" aria-pressed="${c===sel}"></button>`).join("")}</div>
-      <div class="cname">Color: <b>${COLORS[sel].n}</b> · ${p.colors.length} colores · <span style="color:var(--muted)">Grabado y envío gratis desde 25 pzs</span></div>${tecHtml(p)}${precioHtml(p,sel,key)}${qtyHtml(key)}`:`      <div class="swatches" role="group" aria-label="Colores disponibles">${p.colors.map(c=>`<button class="sw ${c===sel?"on":""}" style="background:${hexOf(p,c)}" data-sw="${key}:${c}" title="${COLORS[c].n}" aria-label="${COLORS[c].n}" aria-pressed="${c===sel}"></button>`).join("")}</div>
-      <div class="cname">Color: <b>${COLORS[sel].n}</b> · ${p.colors.length} colores</div>${tallaHtml(p,key,sel)}${tecHtml(p)}${precioHtml(p,sel,key)}${qtyHtml(key)}
+      ${abrir?`<button type="button" class="ver-colores" data-opencap="${p.id}">Ver los ${p.colors.length} colores de ${capOf(p)} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:""}
+      <div class="cname"><span style="color:var(--muted)">Grabado y envío gratis desde 25 pzs</span></div>${tecHtml(p)}${precioHtml(p,sel,key)}${qtyHtml(key)}`:`      <div class="swatches" role="group" aria-label="Colores disponibles">${p.colors.map(c=>`<button class="sw ${c===sel?"on":""}" style="background:${hexOf(p,c)}" data-sw="${key}:${c}" title="${COLORS[c].n}" aria-label="${COLORS[c].n}" aria-pressed="${c===sel}"></button>`).join("")}</div>
+      <div class="cname">Color: <b>${COLORS[sel].n}</b> · ${p.colors.length} colores</div>${abrirM?`<button type="button" class="ver-colores" data-openmodel="${p.id}">Ver los ${p.colors.length} colores <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:""}${tallaHtml(p,key,sel)}${tecHtml(p)}${precioHtml(p,sel,key)}${qtyHtml(key)}
       <div class="comp">${p.specs?`<b>Descripción</b><span>${p.specs.mat}</span><span>Capacidad: ${p.specs.cap}</span><span>Color: ${COLORS[sel].n}</span><span>Propiedades: ${p.specs.prop}</span>`:(p.views?`<b>Descripción</b><span>${p.comp}</span><span>Color: ${COLORS[sel].n}</span>`:`<b>Composición</b><span>${p.comp}</span>`)}<span style="color:var(--muted)">Grabado y envío gratis desde 25 pzs · ${techLabel(p)}</span></div>`}
       ${p.noDesign?`<button class="btn add" data-qadd="${key}">Añadir al carrito</button>`:`<button class="btn add" data-design="${p.id}" data-dkey="${key}">Diséñalo con tu logo</button>`}</article>`;
   }).join("");
 }
 document.getElementById("grid").addEventListener("click",e=>{
+  /* Vasos: clic en la tarjeta de una capacidad → se despliegan todos sus colores (como el filtro de Capacidad) */
+  /* Playeras: clic en la tarjeta de un modelo → una tarjeta por cada color de ese modelo */
+  const om=e.target.closest("[data-openmodel]");
+  if(om&&(om.classList.contains("ver-colores")||!e.target.closest("button,a,input,select,label,.swatches,.segs,.seg,.qty"))){
+    const p=PRODUCTS.find(x=>x.id===om.dataset.openmodel);if(p){state.only=p.id;state.caps.clear();state.cats=new Set([p.cat]);renderFilters();renderGrid();
+      const top=document.getElementById("grid").getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,top),behavior:"smooth"});}
+    e.stopPropagation();return;}
+  const oc=e.target.closest("[data-opencap]");
+  if(oc&&(oc.classList.contains("ver-colores")||!e.target.closest("button,a,input,select,label,.swatches,.segs,.seg,.qty"))){
+    const p=PRODUCTS.find(x=>x.id===oc.dataset.opencap);if(p){state.caps=new Set([capOf(p)]);renderFilters();renderGrid();
+      const top=document.getElementById("grid").getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:Math.max(0,top),behavior:"smooth"});}
+    e.stopPropagation();return;}
   const vw=e.target.closest("[data-view]");if(vw){const [id,v]=vw.dataset.view.split(":");state.view[id]=v;renderGrid();return;}
   const sw=e.target.closest("[data-sw]");if(sw){const i=sw.dataset.sw.lastIndexOf(":");state.sel[sw.dataset.sw.slice(0,i)]=sw.dataset.sw.slice(i+1);renderGrid();return;}
   const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;state.fav.has(id)?state.fav.delete(id):state.fav.add(id);renderGrid();return;}
   const a=e.target.closest("[data-design]");if(a){openDesigner(a.dataset.design,state.sel[a.dataset.dkey||a.dataset.design]);}
 });
 document.getElementById("chips").addEventListener("click",e=>{const c=e.target.closest("[data-chip]");if(!c)return;const [t,k]=c.dataset.chip.split(":");
-  if(t==="p")state.only=null;else (t==="c"?state.cats:state.colors).delete(k);renderFilters();renderGrid();});
+  if(t==="p")state.only=null;else if(t==="cap")state.caps.delete(k);else (t==="c"?state.cats:state.colors).delete(k);renderFilters();renderGrid();});
 
 /* ===== Navegación ===== */
 const menu=document.getElementById("menu"),burger=document.getElementById("burger");
@@ -1966,12 +2120,12 @@ const TECHS={
   drinkware:[{id:"laser",n:"Láser",d:"Acabado acero: el logo se graba en el metal."},{id:"360",n:"360°",d:"El grabado láser rodea todo el vaso."},{id:"dtf",n:"DTF UV",d:"Impresión a todo color sobre el vaso."}]
 };
 /* Técnicas por modelo (sustituyen a las de la categoría) */
-const TECHS_BY={p2:[{id:"rubber",n:"Efecto rubber",d:"Acabado de goma con ligero relieve."},{id:"dtf",n:"DTF",d:"Impresión a todo color, delgada y flexible sobre la tela."}]};
+const TECHS_BY={p2:[{id:"rubber",n:"Efecto rubber",d:"Acabado de goma con ligero relieve."},{id:"dtf",n:"DTF",d:"Impresión a todo color, delgada y flexible sobre la tela."}]};TECHS_BY.p2d=TECHS_BY.p2;
 const techsOf=p=>TECHS_BY[p.id]||TECHS[p.cat];
 const TECH_SHORT={rubber:"Rubber",bordado:"bordado",dtf:"DTF",laser:"grabado láser","360":"grabado 360°"};
 const techLabel=p=>{const t=techsOf(p).map(x=>TECH_SHORT[x.id]).join(" o ");return t.charAt(0).toUpperCase()+t.slice(1);};
 const TECH_NAME={dtf:"DTF",bordado:"Bordado",rubber:"Efecto rubber",laser:"Grabado láser (acero)","360":"Grabado láser 360°"};
-const DESIGN_PRODUCTS=PRODUCTS.filter(p=>!SOON.has(p.cat));
+const DESIGN_PRODUCTS=PRODUCTS.filter(p=>!esSoon(p));
 /* Ubicaciones del logo en vasos: [orientación][posición] */
 const DZONES={"tumbler": {"h": {"arriba": [[38, 140], [141, 140], [141, 203], [39, 203]], "centro": [[40, 219], [141, 219], [130, 282], [44, 282]], "abajo": [[46, 298], [128, 298], [121, 362], [52, 362]]}, "v": {"arriba": [[60, 135], [119, 135], [114, 267], [61, 267]], "centro": [[60, 182], [119, 182], [108, 330], [65, 330]], "abajo": [[61, 240], [120, 240], [106, 377], [67, 377]]}}, "tumbler30": {"h": {"arriba": [[39, 137], [141, 137], [141, 190], [39, 190]], "centro": [[40, 203], [140, 203], [135, 256], [45, 256]], "abajo": [[47, 269], [133, 269], [127, 322], [53, 322]]}, "v": {"arriba": [[60, 133], [120, 133], [118, 243], [62, 243]], "centro": [[60, 172], [120, 172], [113, 296], [67, 296]], "abajo": [[61, 221], [119, 221], [111, 335], [69, 335]]}}, "tumbler20": {"h": {"arriba": [[39, 134], [141, 134], [141, 174], [39, 174]], "centro": [[40, 184], [140, 184], [135, 224], [45, 224]], "abajo": [[47, 234], [133, 234], [127, 273], [53, 273]]}, "v": {"arriba": [[60, 131], [120, 131], [118, 214], [62, 214]], "centro": [[60, 161], [120, 161], [113, 253], [67, 253]], "abajo": [[62, 197], [118, 197], [111, 283], [69, 283]]}}, "v20": {"h": {"arriba": [[70, 101], [248, 101], [244, 215], [73, 215]], "centro": [[75, 243], [243, 243], [239, 358], [78, 358]], "abajo": [[80, 386], [237, 386], [233, 500], [84, 500]]}, "v": {"arriba": [[108, 91], [210, 91], [205, 329], [112, 329]], "centro": [[109, 177], [208, 177], [203, 443], [114, 443]], "abajo": [[111, 281], [206, 281], [201, 529], [117, 529]]}}, "v27": {"h": {"arriba": [[78, 70], [259, 70], [257, 175], [82, 175]], "centro": [[80, 130], [258, 130], [256, 250], [84, 250]], "abajo": [[103, 420], [239, 420], [235, 525], [109, 525]]}, "v": {"arriba": [[116, 52], [222, 52], [220, 250], [120, 250]], "centro": [[117, 80], [221, 80], [220, 320], [122, 320]], "abajo": [[126, 390], [216, 390], [212, 575], [134, 575]]}}};
 Object.keys(SHEET.dz).forEach(k=>{DZONES[k]=SHEET.dz[k];ZONES[k]=SHEET.zones[k];});
@@ -1980,6 +2134,10 @@ const photoOf=(t,v)=>t==="perf"?"perf_"+(v||dz.view||"frente"):PHOTO[t];
 const dz={view:"frente",scale:100,orient:"h",pos:"centro",pid:null,color:null,logo:null,fileName:"",rawLogo:null,tech:null,result:null};
 
 function cleanSrc(type,c){const set=CLEAN[photoOf(type)];return set[c]||Object.values(set)[0];}
+/* Foto principal del catálogo (la misma de la tarjeta) para un modelo y color */
+function cardSrc(type,c){const set=IMGS[photoOf(type,"frente")]||{};return set[c]||Object.values(set)[0]||"";}
+/* Si ninguna foto del catálogo carga, usa la foto limpia del diseñador */
+const FOTO_ULTIMO_RESPALDO=`if(!FBX.respaldo[this.getAttribute('src')]&&this.dataset.limpia){const s=this.dataset.limpia;this.dataset.limpia='';this.src=s}`;
 function setStep(n){
   [1,2,3].forEach(i=>document.getElementById("dz"+i).hidden=i!==n);
   document.querySelectorAll("#stepper li").forEach((li,i)=>{li.classList.toggle("on",i===n-1);li.classList.toggle("done",i<n-1);});
@@ -1990,7 +2148,7 @@ function renderPick(){
   document.getElementById("pickGrid").innerHTML=DESIGN_PRODUCTS.map(p=>{
     const c=p.id===dz.pid?dz.color:(DEF[p.id]||p.colors[0]);
     return `<button type="button" class="${p.id===dz.pid?"on":""}" data-pick="${p.id}" aria-pressed="${p.id===dz.pid}">
-      <span class="ph"><img src="${CLEAN[photoOf(p.type,"frente")][c]||cleanSrc(p.type,c)}" alt=""></span><b>${p.name}</b><small>${CATS[p.cat].n==="Playeras Polo"?"Playeras":CATS[p.cat].n} · ${p.colors.length} colores</small></button>`;}).join("");
+      <span class="ph"><img src="${cardSrc(p.type,c)||cleanSrc(p.type,c)}" data-limpia="${cleanSrc(p.type,c)||""}" onerror="${FOTO_ULTIMO_RESPALDO}" referrerpolicy="no-referrer" alt="" loading="lazy" decoding="async"></span><b>${p.name}</b><small>${CATS[p.cat].n==="Playeras Polo"?"Playeras":CATS[p.cat].n} · ${p.colors.length} colores</small></button>`;}).join("");
   const p=DESIGN_PRODUCTS.find(x=>x.id===dz.pid);
   document.getElementById("pickColor").hidden=!p;
   if(p){document.getElementById("pickSw").innerHTML=swHTML(p,"pc");document.getElementById("pickCname").textContent=COLORS[dz.color].n;}
@@ -2319,19 +2477,20 @@ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
 
 
 /* ---- Carrusel del banner principal ---- */
-function showOnly(pid){const p=PRODUCTS.find(x=>x.id===pid);state.colors.clear();state.q="";smart.value="";state.only=p.id;state.cats=new Set([p.cat]);go("catalogo");}
+const LINEA_DE={p1:"Work Performance",p2:"Golf Premium"};
+function showOnly(pid){const l=LINEA_DE[pid];state.colors.clear();state.only=null;state.cats=new Set(["playeras"]);state.q=l||"";smart.value=state.q;go("catalogo");}
 document.querySelectorAll(".hc-cta[data-only]").forEach(b=>b.addEventListener("click",()=>showOnly(b.dataset.only)));
 document.querySelectorAll(".hc-cta[data-ddcat]").forEach(b=>b.addEventListener("click",()=>{state.only=null;state.colors.clear();state.q="";smart.value="";state.cats=new Set([b.dataset.ddcat]);go("catalogo");}));
 (function(){const tr=document.getElementById("hcTrack");const dots=[...document.querySelectorAll("#hcDots button")];const n=dots.length;let i=0,timer=null;
   const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const to=k=>{i=(k+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:still?"auto":"smooth"});};
   const slides=[...tr.children];const mq=window.matchMedia("(max-width:700px)");
-  const fit=()=>{tr.style.height=mq.matches?slides[i].offsetHeight+"px":"";};
+  const fit=()=>{tr.style.height=slides[i].offsetHeight+"px";};
   tr.addEventListener("scroll",()=>{const k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(k>=0&&k<n&&k!==i){i=k;fit();}dots.forEach((d,j)=>d.classList.toggle("on",j===i));},{passive:true});
   window.addEventListener("load",fit);setTimeout(fit,50);
   dots.forEach((d,j)=>d.addEventListener("click",()=>{to(j);restart();}));
   document.querySelectorAll("[data-hc]").forEach(b=>b.addEventListener("click",()=>{to(i+parseInt(b.dataset.hc));restart();}));
-  const play=()=>{if(still)return;stop();timer=setInterval(()=>{if(document.getElementById("v-inicio").classList.contains("on")&&!document.hidden)to(i+1);},6500);};
+  const play=()=>{if(still)return;stop();timer=setInterval(()=>{if(document.getElementById("v-inicio").classList.contains("on")&&!document.hidden)to(i+1);},5000);};
   const stop=()=>{clearInterval(timer);timer=null;};const restart=()=>{stop();play();};
   const box=document.getElementById("hc");box.addEventListener("mouseenter",stop);box.addEventListener("mouseleave",play);
   box.addEventListener("focusin",stop);box.addEventListener("focusout",play);box.addEventListener("touchstart",stop,{passive:true});

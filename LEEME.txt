@@ -1,26 +1,14 @@
-FB CUSTOM — SITIO CON IMÁGENES SEPARADAS
-========================================
+FB Custom – sitio v9 (diseño nuevo "index 22" + fotos reales en el sitio)
 
-Sube TODO el contenido de esta carpeta al servidor, respetando la estructura:
+Copiar TODO el contenido de esta carpeta dentro de Fbcustomv2 (reemplazar index.html y combinar la carpeta img).
 
-  index.html
-  img/
-    vasos/                 foto de tarjeta de cada vaso, una por SKU (112-01.webp …)
-    vasos-limpias/         la misma foto sin "TU LOGO AQUÍ" (la usa el diseñador)
-    productos/             gorras y playeras, por modelo y color
-    productos-limpias/     gorras y playeras sin "TU LOGO AQUÍ" (diseñador)
-    sitio/                 carrusel de inicio y portadas
+Fotos reales (las usa la página sola, sin tocar el Sheet):
+  Vasos:    img/vasos-reales/<capacidad>-oz/<SKU>.webp   ej. img/vasos-reales/20-oz/112-01.webp
+            La capacidad sale de la columna Capacidad del Sheet ("20 Oz / ~ 592 ml" -> 20-oz).
+  Playeras: img/playeras/<descripción sin talla>.webp    ej. img/playeras/p27-man-polo-golf-premium-plata.webp
+            Minúsculas, sin acentos, espacios -> guiones. Todas las tallas usan la misma foto;
+            al carrito se manda el SKU de la talla elegida.
+  Banners, portadas y logo: img/sitio/ (para cambiar uno, reemplaza el archivo con el mismo nombre).
 
-- index.html e img/ deben quedar en la misma carpeta del servidor.
-- Abrir index.html con doble clic desde la computadora muestra la página,
-  pero la vista previa del diseñador solo funciona desde un servidor web.
-
-CAMBIAR LA FOTO DE UN VASO
-- Reemplaza img/vasos/<SKU>.webp (y img/vasos-limpias/<SKU>.webp) por la nueva,
-  con el mismo nombre. Recomendado: fondo transparente, 1000×1000 px, formato .webp.
-
-VASO NUEVO (SKU que no existía)
-- Opción A: pon la URL de la foto en la columna D (Imagen) del Sheet
-  y, si quieres, la foto limpia en la columna IMAGEN_LIMPIA.
-- Opción B: deja la columna D vacía y sube img/vasos/<SKU>.webp
-  e img/vasos-limpias/<SKU>.webp.
+Si una foto real no existe, la página usa la de la columna D del Sheet y luego la foto anterior del sitio.
+Fotos nuevas: cuadradas, fondo blanco, formato .webp (o pídele a Claude que las procese).
