@@ -1186,7 +1186,7 @@ const fbxGuardar = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} 
 /* Cada cuánto se vuelve a pedir el catálogo al Sheet / Apps Script.
    Mientras la copia guardada tenga menos de este tiempo, la página NO vuelve a consultar: abre al instante.
    Para forzar una actualización inmediata: abrir la página con ?refrescar=1 al final de la dirección. */
-const FBX_CACHE_MINUTOS = 60;
+const FBX_CACHE_MINUTOS = 0;   // 0 = la página abre al instante con la copia guardada y SIEMPRE revisa el Sheet en segundo plano (los cambios se ven en la siguiente carga)
 const FBX_REFRESCAR = fbxParam('refrescar') != null;
 if (FBX_REFRESCAR) {
   ['fbx_csv', 'fbx_cfg', 'fbx_menu', 'fbx_ts'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
