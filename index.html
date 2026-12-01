@@ -612,8 +612,8 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
 .fb-lb{position:fixed;inset:0;z-index:200;background:rgba(18,18,20,.88);display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)}
 .fb-lb[hidden]{display:none}
 .fb-lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,820px);width:100%}
-.fb-lb .lb-img{position:relative;width:100%;aspect-ratio:1/1;max-height:76vh;background:#fff;border-radius:16px;overflow:hidden;display:grid;place-items:center}
-.fb-lb .lb-img img{width:100%;height:100%;object-fit:contain}
+.fb-lb .lb-img{position:relative;width:min(88vw,74vh,820px);height:min(88vw,74vh,820px);flex:none;background:#fff;border-radius:16px;overflow:hidden}
+.fb-lb .lb-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;transform:none}
 .fb-lb .lb-img.prox img{filter:blur(8px);opacity:.75}
 .fb-lb figcaption{color:#fff;text-align:center;font-size:14px;line-height:1.5}
 .fb-lb figcaption b{font-family:var(--display);font-size:16px;display:block}
@@ -1312,19 +1312,24 @@ function fbxProcesarCSV(txt) {
       if (!f.trim()) return;
       const c = fbxCSVLine(f).map(fbxCelda);
       // Mismas posiciones que el catálogo actual: A SKU · B Nombre · C Precio · D Imagen · E Capacidad · F Estatus
-      const sku = (c[0] || '').trim();
+      let sku = (c[0] || '').trim();
+      const proxFila = /pr[oó]xim/i.test(c[2] || '') || /pr[oó]xim/i.test(c[5] || '');
+      // SKU con error de fórmula (#N/A, #REF!…): si es Próximamente se usa un SKU provisional por descripción; si no, se ignora
+      if (/^#(N\/A|REF!|VALUE!|ERROR!|NAME\?|DIV\/0!|NUM!)/i.test(sku)) sku = proxFila && c[1] ? 'PROX-' + fbxNorm(c[1]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').toUpperCase() : '';
       if (!sku) return;
       const K = sku.toUpperCase();
       FBX.nombres[K] = c[1] || '';
       FBX.precios[K] = parseFloat((c[2] || '').replace(/[$,\s]/g, '')) || 0;
       FBX.estatus[K] = c[5] || '';
-      const prox = /pr[oó]xim/i.test(c[2] || '') || /pr[oó]xim/i.test(c[5] || '');
+      const prox = proxFila;
       if (prox) FBX.prox[K] = true; else delete FBX.prox[K];
       if (iAsesor >= 0) { const pa = parseFloat(c[iAsesor]); if (pa > 0) FBX.preciosAsesor[K] = pa; }
       rows.push({
         sku, nombre: c[1] || '', img: c[3] || '', cap: c[4] || '', estatus: c[5] || '', prox,
         color: iColor >= 0 ? c[iColor] : '', hex: iHex >= 0 ? c[iHex] : '',
-        fam: iFam >= 0 ? fbxNorm(c[iFam]) : '', cat: iCat >= 0 ? fbxNorm(c[iCat]) : '',
+        fam: iFam >= 0 ? fbxNorm(c[iFam]) : '',
+        // CATEGORIA vacía: se deduce de la descripción (polo/playera/camisa → playeras, gorra → gorras)
+        cat: (iCat >= 0 && fbxNorm(c[iCat])) || (/\bGORRAS?\b/i.test(c[1] || '') ? 'gorras' : /\b(POLO|PLAYERAS?|CAMISAS?|MAN|MEN|WOM|WOMAN|WOMEN|DAMA|CABALLERO)\b/i.test(c[1] || '') ? 'playeras' : ''),
         limpia: iLimpia >= 0 ? c[iLimpia] : '',
         modelo: iModelo >= 0 ? c[iModelo] : '', talla: iTalla >= 0 ? c[iTalla] : '',
         comp: iComp !== undefined ? c[iComp] : '',
