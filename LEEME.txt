@@ -1,4 +1,4 @@
-FB Custom – sitio v9 (diseño nuevo "index 22" + fotos reales en el sitio)
+FB Custom – sitio v10 (diseño nuevo "index 22" + fotos reales en el sitio)
 
 Copiar TODO el contenido de esta carpeta dentro de Fbcustomv2 (reemplazar index.html y combinar la carpeta img).
 
@@ -12,3 +12,13 @@ Fotos reales (las usa la página sola, sin tocar el Sheet):
 
 Si una foto real no existe, la página usa la de la columna D del Sheet y luego la foto anterior del sitio.
 Fotos nuevas: cuadradas, fondo blanco, formato .webp (o pídele a Claude que las procese).
+
+Próximamente (desde el Sheet de productos):
+  Escribe "Próximamente" en la columna C (Precio) o F (Status) del SKU.
+  - Todas las filas de un modelo o capacidad: tarjeta borrosa con PRÓXIMAMENTE.
+  - Solo algunos colores: esos colores bloqueados (foto borrosa, sin carrito ni diseño).
+  - Solo algunas tallas: esas tallas deshabilitadas.
+  SKU genéricos (SKU1, SKU2…) sin repetir y columna MODELO llena para agrupar tallas.
+  Al poner el precio, queda disponible solo. El panel (backend v49) no los muestra en el cotizador.
+
+Foto ampliada: en la vista filtrada (una tarjeta por color), clic en la foto → se abre en grande con flechas entre colores.

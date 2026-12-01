@@ -600,6 +600,30 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
 .ver-colores:hover{color:var(--blue)}
 .cat .ph.ph-cover{background:#fff;padding:0}
 .cat .ph.ph-cover img{inset:0;width:100%;height:100%;object-fit:contain;filter:none}
+/* Próximamente por color (precio "Próximamente" en el Sheet) */
+.card .media.prox img{filter:blur(6px);opacity:.75}
+.card .media.prox .soon-badge{top:50%}
+.sw.sw-prox{position:relative;opacity:.55}
+.sw.sw-prox::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px dashed var(--ink-2)}
+.prox-note{font-family:var(--display);font-weight:700;letter-spacing:.08em;font-size:13px;color:var(--ink);padding:10px 0}
+.btn.add[disabled]{opacity:.45;cursor:not-allowed}
+/* Foto ampliada (vista filtrada) */
+.card .media.lb-ok{cursor:zoom-in}
+.fb-lb{position:fixed;inset:0;z-index:200;background:rgba(18,18,20,.88);display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)}
+.fb-lb[hidden]{display:none}
+.fb-lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,820px);width:100%}
+.fb-lb .lb-img{position:relative;width:100%;aspect-ratio:1/1;max-height:76vh;background:#fff;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.fb-lb .lb-img img{width:100%;height:100%;object-fit:contain}
+.fb-lb .lb-img.prox img{filter:blur(8px);opacity:.75}
+.fb-lb figcaption{color:#fff;text-align:center;font-size:14px;line-height:1.5}
+.fb-lb figcaption b{font-family:var(--display);font-size:16px;display:block}
+.fb-lb .lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.fb-lb .lb-btn:hover{background:var(--lime)}
+.fb-lb .lb-close{top:16px;right:16px}
+.fb-lb .lb-prev{left:clamp(6px,2vw,28px);top:50%;transform:translateY(-50%)}
+.fb-lb .lb-next{right:clamp(6px,2vw,28px);top:50%;transform:translateY(-50%)}
+.fb-lb .lb-btn[hidden]{display:none}
+@media (max-width:700px){.fb-lb .lb-prev,.fb-lb .lb-next{top:auto;bottom:16px;transform:none}}
 </style>
 </head>
 <body>
@@ -672,7 +696,7 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
   <div class="hero-strip">
    <div class="hc-dots" id="hcDots"><button class="on" aria-label="Ir a la diapositiva 1"></button><button aria-label="Ir a la diapositiva 2"></button><button aria-label="Ir a la diapositiva 3"></button><button aria-label="Ir a la diapositiva 4"></button></div>
     <div class="wrap hero-tags">
-      <span><b>Desde 25 piezas</b>grabado y envío gratis (combina colores o modelos)</span>
+      <span><b>Desde 25 piezas</b>envío gratis (combina colores o modelos)</span>
       <span><b>Entregas</b>Envíos a toda la República</span>
     </div>
   </div>
@@ -941,7 +965,7 @@ footer .copy{display:flex;flex-direction:column;gap:4px;align-items:center}
       <div class="row"><span>Artículos</span><b id="sumItems">0</b></div>
       <div class="row"><span>Piezas totales</span><b id="sumPcs">0</b></div>
       <div class="row" id="sumAmtRow" hidden><span>Subtotal estimado (IVA incl.)</span><b id="sumAmt">$0.00</b></div>
-      <small id="minNote">Grabado y envío gratis a partir de 25 piezas. Puedes combinar colores y modelos.</small>
+      <small id="minNote">Envío gratis a partir de 25 piezas. En vasos incluye un grabado regular láser. Puedes combinar colores y modelos.</small>
       <small>El precio final depende de la técnica, el tamaño del logo y el volumen. Un asesor te enviará la cotización.</small>
       <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
@@ -1022,6 +1046,7 @@ const FBX = {
   // PRECIO_LOGO_EXTRA · PRECIO_360 · PRECIO_DTF
   TEC_PRECIO: { logoExtra: 15, '360': 50, dtfUv: 70, dtfTextil: 0, bordado: 0 },
   precios: {}, nombres: {}, estatus: {}, preciosAsesor: {},
+  prox: {},          // SKU → true si en el Sheet el Precio (C) o el Status (F) dice "Próximamente"
   promos: {},
   tec: {},    // tarjeta → técnica elegida (laser por defecto)
   qty: {},    // tarjeta → piezas a añadir (25 por defecto)
@@ -1293,9 +1318,11 @@ function fbxProcesarCSV(txt) {
       FBX.nombres[K] = c[1] || '';
       FBX.precios[K] = parseFloat((c[2] || '').replace(/[$,\s]/g, '')) || 0;
       FBX.estatus[K] = c[5] || '';
+      const prox = /pr[oó]xim/i.test(c[2] || '') || /pr[oó]xim/i.test(c[5] || '');
+      if (prox) FBX.prox[K] = true; else delete FBX.prox[K];
       if (iAsesor >= 0) { const pa = parseFloat(c[iAsesor]); if (pa > 0) FBX.preciosAsesor[K] = pa; }
       rows.push({
-        sku, nombre: c[1] || '', img: c[3] || '', cap: c[4] || '', estatus: c[5] || '',
+        sku, nombre: c[1] || '', img: c[3] || '', cap: c[4] || '', estatus: c[5] || '', prox,
         color: iColor >= 0 ? c[iColor] : '', hex: iHex >= 0 ? c[iHex] : '',
         fam: iFam >= 0 ? fbxNorm(c[iFam]) : '', cat: iCat >= 0 ? fbxNorm(c[iCat]) : '',
         limpia: iLimpia >= 0 ? c[iLimpia] : '',
@@ -1336,9 +1363,10 @@ function fbxConstruirDesdeHoja(rows) {
   Object.values(grupos).forEach(g => {
     const key = g.key;
     IMGS[key] = IMGS[key] || {}; CLEAN[key] = CLEAN[key] || {}; PHOTO[key] = key;
-    const v = {}, tag = {}, colors = [];
+    const v = {}, tag = {}, colors = [], prox = {};
     g.filas.forEach(x => {
       const code = x.sku;
+      if (x.prox) prox[code] = true;
       const previo = COLORS[code] || {};
       const hx = (x.hex || '').split(',').map(s => s.trim()).filter(Boolean);
       const etiqueta = x.color || previo.n || titleCase((x.nombre.split(/\bOZ\b/i)[1] || x.nombre).trim());
@@ -1352,7 +1380,9 @@ function fbxConstruirDesdeHoja(rows) {
       const local = FBX.fotoAnterior[code] || (/^img\/vasos-reales\//.test(IMGS[key][code] || '') ? '' : IMGS[key][code]) || `img/vasos/${code}.webp`;
       // Foto de la tarjeta: 1) foto real del sitio por SKU, 2) columna D del Sheet, 3) la foto anterior del sitio.
       // Si una no carga, pasa sola a la siguiente.
-      IMGS[key][code] = fbxCadena([fbxFotoSitio(code, x.cap), x.img, local]);
+      // 4) sin foto propia (p. ej. Próximamente): foto de referencia de la misma capacidad, que se ve borrosa
+      const ref = fbxFotoSitio((g.filas.find(f => !f.prox && f.sku !== code) || {}).sku, x.cap);
+      IMGS[key][code] = fbxCadena([fbxFotoSitio(code, x.cap), x.img, local, ref]);
       // Diseñador: foto limpia calibrada del sitio; IMAGEN_LIMPIA solo para SKUs que no la tienen
       CLEAN[key][code] = CLEAN[key][code] || x.limpia || `img/vasos-limpias/${code}.webp`;
       const cap = x.cap ? x.cap.replace(/Oz/g, 'oz') : (g.oz ? `${g.oz} oz` : '');
@@ -1370,12 +1400,12 @@ function fbxConstruirDesdeHoja(rows) {
       p = { id: key, cat: g.cat, type: key, name: g.oz ? `${kind} ${g.oz} oz` : kind, comp: g.cat === 'drinkware' ? 'Acero inoxidable' : '', date: 100 - (g.oz || 0) };
       PRODUCTS.push(p);
     }
-    p.sheet = v; p.vtag = tag; p.colors = colors;
+    p.sheet = v; p.vtag = tag; p.colors = colors; p.prox = prox;
     p.sku = colors[0].split('-')[0] + '-xx';
     // Sin zona de logo calibrada (forma nueva) → sin diseñador, solo "Añadir"
     p.noDesign = !(DZONES[key] || ZONES[key]);
     if (!p.noDesign && !DESIGN_PRODUCTS.includes(p) && !esSoon(p)) DESIGN_PRODUCTS.push(p);
-    if (!colors.includes(state.sel[key])) state.sel[key] = colors.find(c => tag[c] !== '¡AGOTADO!') || colors[0];
+    if (!colors.includes(state.sel[key]) || prox[state.sel[key]]) state.sel[key] = colors.find(c => tag[c] !== '¡AGOTADO!' && !prox[c]) || colors.find(c => !prox[c]) || colors[0];
     if (!catCover[p.cat]) catCover[p.cat] = [key, state.sel[key]];
   });
 }
@@ -1454,7 +1484,7 @@ function fbxConstruirAparel(rows) {
           CLEAN[key][ck] = bc[cs] || bc[fam] || Object.values(bc)[0] || x.img || '';
         }
         vars[ck][x.talla] = x.sku;
-        if (fbxNorm(x.estatus).includes('agotado')) agotado[x.sku] = true;
+        if (fbxNorm(x.estatus).includes('agotado') || x.prox) agotado[x.sku] = true;   // talla próximamente: bloqueada igual que agotada
       });
       const orden = t => { const i = FBX_TALLAS.indexOf(t); return i < 0 ? 99 : i; };
       let p = PRODUCTS.find(q => q.id === key);
@@ -1467,7 +1497,7 @@ function fbxConstruirAparel(rows) {
       });
       p.noDesign = !ZONES[key];
       if (!p.noDesign && !DESIGN_PRODUCTS.includes(p) && !esSoon(p)) DESIGN_PRODUCTS.push(p);
-      if (!colors.includes(state.sel[key])) state.sel[key] = colors[0];
+      if (!colors.includes(state.sel[key]) || fbxProxColor(p, state.sel[key])) state.sel[key] = colors.find(c => !fbxProxColor(p, c)) || colors[0];
       if (!catCover[cat]) catCover[cat] = [key, colors[0]];
     });
   });
@@ -1495,12 +1525,13 @@ function fbxAnadir(key) {
   const p = PRODUCTS.find(x => x.id === pid);
   if (!p) return;
   const color = state.sel[key] || p.colors[0];
+  if (fbxProxColor(p, color)) { toast('Ese producto estará disponible próximamente.'); return; }
   if (p.vtag && p.vtag[color] === '¡AGOTADO!') { toast('Ese color está agotado. Elige otro.'); return; }
   const tech = fbxTecPara(pid);
   const logos = fbxLogosPara(pid, tech);
   const sku = fbxSku(p, color, key);
   const nombre = p.sheet ? p.sheet[color].name : p.apparel ? `${p.name} · Talla ${fbxTallaDe(p, key, color)}` : p.name;
-  if (p.apparel && p.agotado[sku]) { toast('Esa talla está agotada. Elige otra.'); return; }
+  if (p.apparel && p.agotado[sku]) { toast(FBX.prox[String(sku).toUpperCase()] ? 'Esa talla estará disponible próximamente.' : 'Esa talla está agotada. Elige otra.'); return; }
   const pcs = Math.max(1, Number(FBX.qty[key]) || FBX.PZS_DEFAULT);
   const igual = cart.find(it => it.sku === sku && it.tech === tech && (it.logos || 1) === logos && it.sinDiseno);
   if (igual) igual.pcs += pcs;
@@ -1869,8 +1900,16 @@ PRODUCTS.forEach(p=>state.sel[p.id]=DEF[p.id]||(p.vtag?p.colors.find(c=>p.vtag[c
 const SOON=new Set(["gorras"]);
 /* Modelos aún no disponibles (aunque su categoría sí lo esté): misma tarjeta con desenfoque y PRÓXIMAMENTE, sin abrir nada.
    Para activarlos, quitarlos de esta lista. */
-const SOON_LINEAS=["Work Performance"];
-const esSoon=p=>!!p&&(SOON.has(p.cat)||SOON_LINEAS.some(l=>fbxNorm((p.linea||"")+" "+(p.name||"")).includes(fbxNorm(l))));
+const SOON_LINEAS=["Work Performance"];   // solo para los productos de muestra del código (mientras carga el Sheet)
+/* Próximamente desde el Sheet: escribe "Próximamente" en la columna C (Precio) o F (Status) de cada SKU.
+   - Todas las filas del modelo/capacidad → tarjeta completa borrosa con PRÓXIMAMENTE.
+   - Solo algunos colores → esos colores aparecen bloqueados (foto borrosa, sin carrito ni diseño).
+   - Algunas tallas → esas tallas aparecen deshabilitadas.  Al poner el precio, queda disponible solo. */
+function fbxProxColor(p,c){if(!p||!c)return false;
+  if(p.apparel){const v=(p.vars||{})[c]||{},sk=Object.values(v);return sk.length>0&&sk.every(s=>FBX.prox[String(s).toUpperCase()]);}
+  return !!(p.prox&&p.prox[c]);}
+const fbxProxTodo=p=>!!p&&(p.apparel||p.sheet)&&p.colors.length>0&&p.colors.every(c=>fbxProxColor(p,c));
+const esSoon=p=>!!p&&(SOON.has(p.cat)||fbxProxTodo(p)||(!p.apparel&&!p.sheet&&SOON_LINEAS.some(l=>fbxNorm((p.linea||"")+" "+(p.name||"")).includes(fbxNorm(l)))));
 /* Portadas de categoría: archivos del sitio en img/sitio/. Si no carga, se usa la foto de un producto. */
 const CAT_PORTADAS={drinkware:"img/sitio/portada-drinkware.webp", playeras:"img/sitio/portada-playeras.webp"};
 /* Encuadre de cada portada en la tarjeta (la foto de Drinkware trae espacio blanco arriba: se recorta desde abajo) */
@@ -1977,19 +2016,20 @@ function renderGrid(){
       <div class="comp"><b>Detalles</b><span>${p.comp}</span></div>
       <a class="btn add" href="${p.ext}" target="_blank" rel="noopener">Ir a FB Drinkware ↗</a></article>`;
     if(esSoon(p))return `<article class="card soon" aria-label="${p.name}: próximamente"><div class="soon-wrap" aria-hidden="true"><div class="media">${svgFor(p.type,sel,state.view[p.id])}</div><div class="sku">SKU: ${p.sku}</div><h3>${p.name}</h3><div class="cname">${p.colors.length} colores</div></div><span class="soon-badge">PRÓXIMAMENTE</span></article>`;
+    const PX=fbxProxColor(p,sel),LB=key.includes("@")||state.only===p.id;
     const abrir=p.cat==="drinkware"&&p.sheet&&key===p.id&&p.colors.length>1;
     const abrirM=p.cat==="playeras"&&!variantMode&&key===p.id&&p.colors.length>1;
     return `<article class="card${abrir||abrirM?" card-open":""}"${abrir?` data-opencap="${p.id}" title="Ver todos los colores de ${capOf(p)}"`:abrirM?` data-openmodel="${p.id}" title="Ver todos los colores de ${p.name}"`:""}>
-      <div class="media zoomable">${svgFor(p.type,sel,state.view[p.id])}${p.views?`<div class="views" role="group" aria-label="Vistas">${p.views.map(v=>`<button type="button" class="${(state.view[p.id]||"frente")===v?"on":""}" data-view="${p.id}:${v}" aria-pressed="${(state.view[p.id]||"frente")===v}">${VIEW_N[v]}</button>`).join("")}</div>`:""}${(()=>{const t=p.vtag?p.vtag[sel]:p.tag;return t?`<span class="tag${t==="¡AGOTADO!"?" out":""}">${t}</span>`:""})()}
-        <button class="fav" style="opacity:1" data-qadd="${key}" aria-label="Añadir al carrito" title="Añadir al carrito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg></button></div>
+      <div class="media${PX?" prox":" zoomable"}${LB?" lb-ok":""}"${LB?` data-lb="${key}" title="Clic para ampliar"`:""}>${svgFor(p.type,sel,state.view[p.id])}${PX?'<span class="soon-badge">PRÓXIMAMENTE</span>':""}${p.views?`<div class="views" role="group" aria-label="Vistas">${p.views.map(v=>`<button type="button" class="${(state.view[p.id]||"frente")===v?"on":""}" data-view="${p.id}:${v}" aria-pressed="${(state.view[p.id]||"frente")===v}">${VIEW_N[v]}</button>`).join("")}</div>`:""}${(()=>{const t=p.vtag?p.vtag[sel]:p.tag;return t?`<span class="tag${t==="¡AGOTADO!"?" out":""}">${t}</span>`:""})()}
+        <button class="fav" style="opacity:1${PX?";display:none":""}" data-qadd="${key}" aria-label="Añadir al carrito" title="Añadir al carrito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg></button></div>
       <div class="sku">SKU: ${fbxSku(p,sel,key)}</div><h3>${p.name}</h3>
       ${p.sheet?`<div class="comp"><b>Descripción</b><span>Color: ${p.sheet[sel].color||COLORS[sel].n}</span><span>Capacidad: ${p.sheet[sel].cap}</span><span>Acero inoxidable</span></div>
-      <div class="swatches" role="group" aria-label="Colores disponibles">${p.colors.map(c=>`<button class="sw ${c===sel?"on":""}" style="background:${hexOf(p,c)}" data-sw="${key}:${c}" title="${COLORS[c].n}" aria-label="${COLORS[c].n}" aria-pressed="${c===sel}"></button>`).join("")}</div>
+      <div class="swatches" role="group" aria-label="Colores disponibles">${p.colors.map(c=>`<button class="sw ${c===sel?"on":""}${fbxProxColor(p,c)?" sw-prox":""}" style="background:${hexOf(p,c)}" data-sw="${key}:${c}" title="${COLORS[c].n}${fbxProxColor(p,c)?" · Próximamente":""}" aria-label="${COLORS[c].n}${fbxProxColor(p,c)?", próximamente":""}" aria-pressed="${c===sel}"></button>`).join("")}</div>
       ${abrir?`<button type="button" class="ver-colores" data-opencap="${p.id}">Ver los ${p.colors.length} colores de ${capOf(p)} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:""}
-      <div class="cname"><span style="color:var(--muted)">Un grabado regular láser y envío gratis desde 25 pzas</span></div>${tecHtml(p)}${precioHtml(p,sel,key)}${qtyHtml(key)}`:`      <div class="swatches" role="group" aria-label="Colores disponibles">${p.colors.map(c=>`<button class="sw ${c===sel?"on":""}" style="background:${hexOf(p,c)}" data-sw="${key}:${c}" title="${COLORS[c].n}" aria-label="${COLORS[c].n}" aria-pressed="${c===sel}"></button>`).join("")}</div>
-      <div class="cname">Color: <b>${COLORS[sel].n}</b> · ${p.colors.length} colores</div>${abrirM?`<button type="button" class="ver-colores" data-openmodel="${p.id}">Ver los ${p.colors.length} colores <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:""}${tallaHtml(p,key,sel)}${tecHtml(p)}${precioHtml(p,sel,key)}${qtyHtml(key)}
+      <div class="cname"><span style="color:var(--muted)">Un grabado regular láser y envío gratis desde 25 pzas</span></div>${PX?'<div class="prox-note">PRÓXIMAMENTE</div>':tecHtml(p)+precioHtml(p,sel,key)+qtyHtml(key)}`:`      <div class="swatches" role="group" aria-label="Colores disponibles">${p.colors.map(c=>`<button class="sw ${c===sel?"on":""}${fbxProxColor(p,c)?" sw-prox":""}" style="background:${hexOf(p,c)}" data-sw="${key}:${c}" title="${COLORS[c].n}${fbxProxColor(p,c)?" · Próximamente":""}" aria-label="${COLORS[c].n}${fbxProxColor(p,c)?", próximamente":""}" aria-pressed="${c===sel}"></button>`).join("")}</div>
+      <div class="cname">Color: <b>${COLORS[sel].n}</b> · ${p.colors.length} colores</div>${abrirM?`<button type="button" class="ver-colores" data-openmodel="${p.id}">Ver los ${p.colors.length} colores <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:""}${tallaHtml(p,key,sel)}${PX?'<div class="prox-note">PRÓXIMAMENTE</div>':tecHtml(p)+precioHtml(p,sel,key)+qtyHtml(key)}
       <div class="comp">${p.specs?`<b>Descripción</b><span>${p.specs.mat}</span><span>Capacidad: ${p.specs.cap}</span><span>Color: ${COLORS[sel].n}</span><span>Propiedades: ${p.specs.prop}</span>`:(p.views?`<b>Descripción</b><span>${p.comp}</span><span>Color: ${COLORS[sel].n}</span>`:`<b>Composición</b><span>${p.comp}</span>`)}<span style="color:var(--muted)">${p.cat==="drinkware"?"Un grabado regular láser y envío gratis desde 25 pzas":"Envío gratis desde 25 pzas"} · ${techLabel(p)}</span></div>`}
-      ${p.noDesign?`<button class="btn add" data-qadd="${key}">Añadir al carrito</button>`:`<button class="btn add" data-design="${p.id}" data-dkey="${key}">Diséñalo con tu logo</button>`}</article>`;
+      ${PX?`<button class="btn add" disabled>Disponible próximamente</button>`:p.noDesign?`<button class="btn add" data-qadd="${key}">Añadir al carrito</button>`:`<button class="btn add" data-design="${p.id}" data-dkey="${key}">Diséñalo con tu logo</button>`}</article>`;
   }).join("");
 }
 document.getElementById("grid").addEventListener("click",e=>{
@@ -2161,6 +2201,7 @@ document.getElementById("pickGrid").addEventListener("click",e=>{const b=e.targe
 document.getElementById("pickSw").addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(!b)return;dz.color=b.dataset.pc;renderPick();});
 document.getElementById("to2").addEventListener("click",()=>setStep(2));
 function openDesigner(pid,color){
+  if(pid&&fbxProxColor(PRODUCTS.find(x=>x.id===pid),color)){toast("Ese producto estará disponible próximamente.");return;}
   if(pid){dz.pid=pid;dz.color=color;dz.view=state.view[pid]||"frente";dz.tech=PRODUCTS.find(x=>x.id===pid)?.sheet?fbxTecPara(pid):null;dz.result=null;}
   dz.scale=100;if(typeof syncSize==="function")syncSize();
   renderPick();go("disena");setStep(pid?2:1);
@@ -2473,12 +2514,43 @@ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
     const r=z.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
     img.style.transformOrigin=`${x}% ${y}%`;z.classList.add("zoom");},{passive:true});
   document.addEventListener("mouseleave",()=>document.querySelectorAll(".zoomable.zoom").forEach(o=>o.classList.remove("zoom")));
+  /* Clic en la foto de una tarjeta ya filtrada → se abre en grande, con flechas para pasar entre los colores del mismo producto */
+  (function(){
+    const lb=document.createElement("div");lb.className="fb-lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Foto ampliada");
+    const X='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    const AR=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${d}"/></svg>`;
+    lb.innerHTML=`<figure><div class="lb-img"><img alt="" referrerpolicy="no-referrer"></div><figcaption></figcaption></figure>
+      <button type="button" class="lb-btn lb-close" aria-label="Cerrar">${X}</button>
+      <button type="button" class="lb-btn lb-prev" aria-label="Color anterior">${AR("M15 6l-6 6 6 6")}</button>
+      <button type="button" class="lb-btn lb-next" aria-label="Color siguiente">${AR("M9 6l6 6-6 6")}</button>`;
+    document.body.appendChild(lb);
+    const box=lb.querySelector(".lb-img"),img=box.querySelector("img"),cap=lb.querySelector("figcaption");
+    let p=null,lista=[],i=0,volver=null;
+    const pinta=()=>{const c=lista[i],px=fbxProxColor(p,c);
+      img.src=cardSrc(p.type,c)||cleanSrc(p.type,c)||"";img.alt=`${p.name} color ${COLORS[c].n}`;box.classList.toggle("prox",px);
+      cap.innerHTML=`<b>${p.name}</b>${COLORS[c].n} · SKU ${fbxSku(p,c,`${p.id}@${c}`)}${px?" · Próximamente":""}${lista.length>1?` · ${i+1} de ${lista.length}`:""}`;
+      lb.querySelector(".lb-prev").hidden=lb.querySelector(".lb-next").hidden=lista.length<2;};
+    const abrir=(key)=>{const pid=key.split("@")[0];p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
+      const famC=c=>(COLORS[c]&&COLORS[c].fam)||c;
+      lista=state.colors.size?p.colors.filter(c=>state.colors.has(famC(c))):p.colors.slice();if(!lista.length)lista=p.colors.slice();
+      const c=key.includes("@")?key.split("@")[1]:(state.sel[key]||p.colors[0]);i=Math.max(0,lista.indexOf(c));
+      volver=document.activeElement;pinta();lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".lb-close").focus();};
+    const cerrar=()=>{lb.hidden=true;document.body.style.overflow="";img.removeAttribute("src");if(volver&&volver.focus)volver.focus();};
+    const mueve=d=>{if(lista.length<2)return;i=(i+d+lista.length)%lista.length;pinta();};
+    lb.addEventListener("click",e=>{if(e.target.closest(".lb-close")||e.target===lb)cerrar();else if(e.target.closest(".lb-prev"))mueve(-1);else if(e.target.closest(".lb-next"))mueve(1);});
+    document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")cerrar();else if(e.key==="ArrowLeft")mueve(-1);else if(e.key==="ArrowRight")mueve(1);});
+    let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+    box.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)mueve(dx<0?1:-1);},{passive:true});
+    document.getElementById("grid").addEventListener("click",e=>{const m=e.target.closest("[data-lb]");if(!m||e.target.closest("button,a"))return;
+      m.classList.remove("zoom");abrir(m.dataset.lb);});
+  })();
 }
 
 
 /* ---- Carrusel del banner principal ---- */
 const LINEA_DE={p1:"Work Performance",p2:"Golf Premium"};
-function showOnly(pid){const l=LINEA_DE[pid];state.colors.clear();state.only=null;state.cats=new Set(["playeras"]);state.q=l||"";smart.value=state.q;go("catalogo");}
+function showOnly(pid){const l=LINEA_DE[pid];const hay=!!l&&PRODUCTS.some(p=>p.cat==="playeras"&&fbxNorm((p.linea||"")+" "+p.name).includes(fbxNorm(l)));
+  state.colors.clear();state.only=null;state.caps&&state.caps.clear();state.cats=new Set(["playeras"]);state.q=hay?l:"";smart.value=state.q;go("catalogo");}
 document.querySelectorAll(".hc-cta[data-only]").forEach(b=>b.addEventListener("click",()=>showOnly(b.dataset.only)));
 document.querySelectorAll(".hc-cta[data-ddcat]").forEach(b=>b.addEventListener("click",()=>{state.only=null;state.colors.clear();state.q="";smart.value="";state.cats=new Set([b.dataset.ddcat]);go("catalogo");}));
 (function(){const tr=document.getElementById("hcTrack");const dots=[...document.querySelectorAll("#hcDots button")];const n=dots.length;let i=0,timer=null;
@@ -2518,7 +2590,7 @@ async function thumb(src){const im=await loadImg(src);const s=360,c=document.cre
   try{const w=c.toDataURL("image/webp",0.85);if(w.startsWith("data:image/webp"))return w;}catch(_){}
   return c.toDataURL("image/jpeg",0.85);}
 document.getElementById("addCart").addEventListener("click",async()=>{
-  if(!dz.result)return;const p=curP();const pcs=Math.max(1,parseInt(document.getElementById("qty").value)||1);
+  if(!dz.result)return;const p=curP();if(fbxProxColor(p,dz.color)){toast("Ese color estará disponible próximamente.");return;}const pcs=Math.max(1,parseInt(document.getElementById("qty").value)||1);
   cart.push({id:Date.now(),pid:p.id,name:p.sheet?p.sheet[dz.color].name:p.apparel?`${p.name} · Talla ${fbxTallaDe(p,p.id,dz.color)}`:p.name,sku:fbxSku(p,dz.color,p.id),cat:p.cat,comp:p.sheet?`Capacidad ${p.sheet[dz.color].cap} · Acero inoxidable`:p.specs?`${p.specs.mat} · Capacidad ${p.specs.cap} · ${p.specs.prop}`:p.comp,color:dz.color,tech:dz.tech,place:(p.cat==="drinkware"?`${ORI_N[dz.orient]} · ${POS_N[dz.pos]} · `:p.views?`${VIEW_N[dz.view]} · `:"")+`Tamaño ${dz.scale}%`,pcs,logos:fbxLogosPara(p.id,dz.tech),file:dz.fileName,img:await thumb(dz.result)});
   saveCart();toast(`${p.name} agregado al carrito`);go("carrito");
 });
@@ -2536,7 +2608,7 @@ function renderCart(){
   document.getElementById("sumItems").textContent=cart.length;
   const totPcs=cart.reduce((a,b)=>a+b.pcs,0);document.getElementById("sumPcs").textContent=totPcs.toLocaleString("es-MX");
   const mn=document.getElementById("minNote");mn.classList.toggle("warn",cart.length>0&&totPcs<25);
-  mn.textContent=cart.length&&totPcs<25?`Te faltan ${25-totPcs} piezas para obtener grabado y envío gratis. Puedes combinar colores y modelos.`:cart.length?"¡Listo! Tu pedido ya tiene grabado y envío gratis.":"Grabado y envío gratis a partir de 25 piezas. Puedes combinar colores y modelos.";
+  mn.textContent=cart.length&&totPcs<25?`Te faltan ${25-totPcs} piezas para obtener envío gratis. Puedes combinar colores y modelos.`:cart.length?"¡Listo! Tu pedido ya tiene envío gratis.":"Envío gratis a partir de 25 piezas. En vasos incluye un grabado regular láser. Puedes combinar colores y modelos.";
   const lines=cart.map((it,i)=>`${i+1}) ${it.name} (SKU ${it.sku}) · ${(COLORS[it.color]||{n:it.color}).n} · ${TECH_NAME[it.tech]}${it.place?` (logo ${it.place.toLowerCase()})`:""} · ${it.pcs} pzs · Archivo: ${it.file}`);
   const msg=cart.length?`Hola, me gustaría cotizar este pedido de FB Custom:\n${lines.join("\n")}\nTotal: ${cart.reduce((a,b)=>a+b.pcs,0)} piezas.`:"Hola, me gustaría recibir asesoría para un pedido de FB Custom.";
   document.getElementById("waBtn").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
