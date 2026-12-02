@@ -32,6 +32,7 @@ async function recortar(cache) {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (!esFoto(req)) return;                       // todo lo demás va directo a internet
+  if (/^\/panel(\/|$)/i.test(new URL(req.url).pathname)) return;   // el panel (fbcustom.com.mx/Panel) no usa esta caché
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const guardada = await cache.match(req);

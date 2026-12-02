@@ -1,4 +1,4 @@
-FB Custom – sitio v10 (diseño nuevo "index 22" + fotos reales en el sitio)
+FB Custom – sitio v11 (diseño nuevo "index 22" + fotos reales en el sitio)
 
 Copiar TODO el contenido de esta carpeta dentro de Fbcustomv2 (reemplazar index.html y combinar la carpeta img).
 
